@@ -1,0 +1,54 @@
+import AlgebraicGaugeCMI
+
+/-
+  AuditAxioms.lean
+  Prints the complete axiom dependency footprint of all 45 audited headline theorems
+  in AlgebraicGaugeCMI.lean. Every theorem must depend strictly on a subset of
+  [propext, Classical.choice, Quot.sound] with ZERO sorryAx / Lean.ofReduceBool / Lean.trustCompiler.
+-/
+
+#print axioms AlgebraicGaugeCMI.cauchy_schwarz_two
+#print axioms AlgebraicGaugeCMI.cauchy_schwarz_list
+#print axioms AlgebraicGaugeCMI.purity_floor_normalized
+#print axioms AlgebraicGaugeCMI.sum_sq_le_sq_sum
+#print axioms AlgebraicGaugeCMI.rank_one_rectangular_gram_identity
+#print axioms AlgebraicGaugeCMI.sparse_corner_counterexample_exact
+#print axioms AlgebraicGaugeCMI.v1_desc_injective_all_regions
+#print axioms AlgebraicGaugeCMI.v1_sector_dimensions_and_collapse
+#print axioms AlgebraicGaugeCMI.v1_hamming_shell_multiplicities
+#print axioms AlgebraicGaugeCMI.v1_hamming4_iff_q3
+#print axioms AlgebraicGaugeCMI.q3_laplacian_unique_zero_mode
+#print axioms AlgebraicGaugeCMI.v1_walsh_hadamard_spectrum
+#print axioms AlgebraicGaugeCMI.v1_perturbation_f_and_energy
+#print axioms AlgebraicGaugeCMI.v1_perturbation_pr_coeff
+#print axioms AlgebraicGaugeCMI.v1_perturbation_cmi_coeffs
+#print axioms AlgebraicGaugeCMI.v1_haar_exact_expectations
+#print axioms AlgebraicGaugeCMI.v1_holevo_ssa_algebraic_identity
+#print axioms AlgebraicGaugeCMI.v1_holevo_ssa_nonneg
+#print axioms AlgebraicGaugeCMI.zn_ladder_dof_count
+#print axioms AlgebraicGaugeCMI.zn_ks_uniform_plaquette_perimeter
+#print axioms AlgebraicGaugeCMI.zn_chr_exact_intersection
+#print axioms AlgebraicGaugeCMI.zn_chr_exact_join
+#print axioms AlgebraicGaugeCMI.zn_chr_commuting_square_site
+#print axioms AlgebraicGaugeCMI.zn_center_cmi_shift_identity
+#print axioms AlgebraicGaugeCMI.zn_center_cmi_monotonicity_and_ceiling
+#print axioms AlgebraicGaugeCMI.zn_markov_center_invariance
+#print axioms AlgebraicGaugeCMI.zn_cnot_bijection_all_N
+#print axioms AlgebraicGaugeCMI.zn_negative_cmi_electric_vacuum
+#print axioms AlgebraicGaugeCMI.zn_ghz_center_collapse
+#print axioms AlgebraicGaugeCMI.zn_ceiling_2lnN_saturation
+#print axioms AlgebraicGaugeCMI.fib_add_identity
+#print axioms AlgebraicGaugeCMI.fib_cassini_identity
+#print axioms AlgebraicGaugeCMI.fib_cut_dimension_identity
+#print axioms AlgebraicGaugeCMI.fib_nonrectangular_deficit_exact
+#print axioms AlgebraicGaugeCMI.fib_nonrectangular_deficit_pos
+#print axioms AlgebraicGaugeCMI.fib_cut_gram_trace_exact
+#print axioms AlgebraicGaugeCMI.fib_cut_det_exact
+#print axioms AlgebraicGaugeCMI.fib_cut_det_pos_and_purity_lt_one
+#print axioms AlgebraicGaugeCMI.fib_cut_reflection_symmetry
+#print axioms AlgebraicGaugeCMI.fib_interval_trace_exact
+#print axioms AlgebraicGaugeCMI.fib_interval_purity_exact
+#print axioms AlgebraicGaugeCMI.fib_interval_anti_eigenvalue
+#print axioms AlgebraicGaugeCMI.fib_interval_det_exact
+#print axioms AlgebraicGaugeCMI.fib_interval_rank_transition
+#print axioms AlgebraicGaugeCMI.fib_benchmark_L4_and_bulk_poly

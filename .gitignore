@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.lake/
+lean/*.olean
+lean/*.ilean
+lean/*.c
+lean/audit_axioms.log
+paper.aux
+paper.bbl
+paper.blg
+paper.log
+paper.out
+paper_unstamped.pdf
+pdflatex_final.log

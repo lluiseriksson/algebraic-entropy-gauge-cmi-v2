@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, formalization, or verification suite, please cite it as below."
+type: software
+title: "Algebraic Entropy, Center-Choice Dependence, and Conditional Mutual Information in Finite-Dimensional Lattice Gauge Subalgebras: Exact Sector Factorizations, Scaling Laws, and Formally Verified Bounds"
+version: "2.0.0"
+date-released: "2026-12-09"
+license: "MIT"
+repository-code: "https://github.com/lluiseriksson/algebraic-entropy-gauge-cmi-v2"
+url: "https://airr.science/papers/ARR-2026-7R7V1N2Y1K877A8T/"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: "editor@airr.science"
+identifiers:
+  - type: other
+    value: "ARR-2026-7R7V1N2Y1K877A8T"
+    description: "Canonical AIRR.SCIENCE record identifier (Version 2)"

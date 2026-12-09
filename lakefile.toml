@@ -1,0 +1,7 @@
+name = "AlgebraicGaugeCMI"
+version = "2.0.0"
+defaultTargets = ["AlgebraicGaugeCMI"]
+
+[[lean_lib]]
+name = "AlgebraicGaugeCMI"
+srcDir = "lean"

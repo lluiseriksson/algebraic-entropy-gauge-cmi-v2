@@ -1,0 +1,722 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=1.15in,right=0.95in,top=0.95in,bottom=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+
+\emergencystretch=2.5em
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Alg}{Alg}
+\DeclareMathOperator{\PR}{PR}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\id}{id}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\braket}[2]{\langle #1|#2\rangle}
+\newcommand{\ketbra}[2]{|#1\rangle\langle #2|}
+
+\title{\bfseries Algebraic Entropy, Center-Choice Dependence, and Conditional Mutual Information in Finite-Dimensional Lattice Gauge Subalgebras:\\[0.25em]
+\large Exact Sector Factorizations, Scaling Laws, and Formally Verified Bounds}
+
+\author{Lluis Eriksson\\[0.2em]
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 2026 (Version 2 of \texttt{ARR-2026-7R7V1N2Y1K877A8T})}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In finite-dimensional lattice gauge theories, the Gauss-law constraint obstructs a naive tensor-product factorization of the physical Hilbert space $\cH_{\mathrm{phys}}$, requiring entanglement entropy and conditional mutual information (CMI) to be formulated algebraically via finite-dimensional $*$-subalgebras $\cM_R \subset \cB(\cH_{\mathrm{phys}})$ and their Casini--Huerta--Rosabal (CHR) center prescriptions. This paper provides a complete, self-contained Version~2 reconstruction and mathematical generalization of \texttt{ARR-2026-7R7V1N2Y1K877A8T}, resolving every proof gap, missing definition, and reproducibility omission of Version~1 while establishing exact scaling theorems across arbitrary lattice lengths $L$ and gauge groups $\Z_N$ ($N \ge 2$) as well as truncated $SU(2)_2$ spin-fusion ladders. Specifically, we prove:
+(i)~the exact Wedderburn--CHR classical/distillable entropy and R\'enyi-2 purity split together with an $n$-sector Cauchy--Schwarz purity floor $P(\rho,\cM_R) \ge (\sum_\alpha r_\alpha)^{-1}$, plus a necessary and sufficient rectangularity criterion ($|S_\alpha| = d_R^\alpha d_C^\alpha$) for descriptor-induced factorizations and a minimal sparse-sector counterexample ($D=3$, $P=7/9$, $S_{\mathrm{dist}} = \ln 3 - \frac{2\sqrt{5}}{3}\ln\phi > 0$) closing the proof gap in Version~1 Lemma~2;
+(ii)~a complete analytical resolution of Version~1's $L=4, \dim=8$ benchmark, including explicit closed-form $(\alpha, k_R, k_C)$ maps, unconditional strong subadditivity (SSA) via an exact Holevo-deficit decomposition, exact Dirichlet--Page Haar expectations ($\mathbb{E}[I_{w=1}] = 1/3$, $\mathbb{E}[I_{w=2}] = 43/840$, $\mathbb{E}[I_{\mathrm{sum}}] = 323/840$), and exact nondegenerate Rayleigh--Schr\"odinger asymptotics on the 3-cube $Q_3$ ($E_0 = \frac{15}{8} - \frac{207}{512t} + O(t^{-2})$, $\PR = 8 - \frac{405}{64t^2} - \frac{405}{128t^3} + O(t^{-4})$, $I_{w=1} = \frac{9}{2048t^2} + O(t^{-4}\ln t)$, $I_{w=2} = \frac{729}{2^{23}t^4} + O(t^{-5})$);
+(iii)~exact Gauss-law reduction and factorizing single-center commuting squares ($\cM_{AB}\cap\cM_{BC}=\cM_B$, $\cM_{AB}\vee\cM_{BC}=\cM_{ABC}$) on arbitrary-$L$ $\Z_N$ plaquette ladders, a universal center-choice sandwich theorem $0 \le I^{(T)} - I^{(E,M)} \le 2\ln N$ with exact saturation witnesses (including electric/magnetic center-induced Markov collapse on $|\mathrm{GHZ}_{Z,X}\rangle$, Petz recovery separation, and total $2\ln N$ collapse), and a gauge-theoretic negative algebraic CMI counterexample $I_{\mathrm{alg}} = -\ln N < 0$ on the 2-plaquette $\Z_N$ electric vacuum even when trace-preserving conditional expectations commute;
+(iv)~exact Kramers--Wannier duality and uniform strong-coupling gap $\Delta_{\mathrm{KS}} = 2g^2 + O(g^{-2})$ for the $\Z_2$ Kogut--Susskind ladder; and
+(v)~universal Fibonacci--Cassini laws for the truncated $SU(2)_2$ fusion ladder $\Gamma_L$ ($\dim = F_{L+2}$, matching $F_6 = 8$ at $L=4$) at its uniform Laplacian ground state $\ket{u_L}$, proving exact rank-2 cut purity $P_2(L,k) = 1 - \frac{2 F_{k+1}F_k F_{L-k+1}F_{L-k}}{F_{L+2}^2} \to \frac{2+\sqrt{5}}{5} < 1$, exact $4\times 4$ interior-buffer Gram determinant $\det G_B(w) = F_w F_{w-1}^2 F_{w-2}/F_{w+4}^4$ (exact rank transition $2 \to 3 \to 4$), and exponential non-Markovian CMI decay $\Theta(\phi^{-4w})$.
+All 45 headline algebraic and combinatorial theorems are formally verified in standalone zero-Mathlib Lean~4.36.0 (\texttt{-DwarningAsError=true}, 0 \texttt{sorry}, 0 warnings, 0 \texttt{native\_decide}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}), backed by an AST-audited zero-float SymPy/\texttt{pytest} suite in a public MIT repository with verified continuous integration.
+\end{abstract}
+
+\tableofcontents
+\vspace{0.5em}
+
+%% ============================================================================
+\section{Introduction, Audit of Version 1, and Overview of Results}
+\label{sec:intro}
+
+In lattice gauge theory, physical states satisfy local Gauss-law constraints at every lattice vertex, so the gauge-invariant subspace $\cH_{\mathrm{phys}} \subset \bigotimes_e \cH_e$ does not factorize into a tensor product across a spatial boundary~\cite{KogutSusskind1975,Donnelly2012,CasiniHuertaRosabal2014}. As clarified by Casini, Huerta, and Rosabal~(CHR)~\cite{CasiniHuertaRosabal2014} and further analyzed by Soni and Trivedi~\cite{SoniTrivedi2016} and Lin and Radi\v{c}evi\'c~\cite{LinRadicevic2020}, entanglement entropy for a spatial region $R$ is intrinsically an attribute of a unital $*$-subalgebra $\cM_R \subset \cB(\cH_{\mathrm{phys}})$ whose Wedderburn decomposition splits into superselection sectors indexed by its center $Z(\cM_R) = \cM_R \cap \cM_R'$. Different boundary prescriptions---notably the \emph{electric center}, \emph{magnetic center}, and \emph{trivial center}---yield inequivalent subalgebras and hence distinct algebraic entropies $S(\rho, \cM_R)$.
+
+When one forms the algebraic conditional mutual information (CMI)
+\begin{equation}
+  I_{\cM}(A:C\mid B) \;\coloneqq\; S(\rho, \cM_{AB}) + S(\rho, \cM_{BC}) - S(\rho, \cM_B) - S(\rho, \cM_{ABC}),
+  \label{eq:alg-cmi-def}
+\end{equation}
+three fundamental questions arise that have no analogue in standard tensor-product quantum information theory~\cite{HaydenJozsaPetzWinter2004,FawziRenner2015}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Descriptor realizability and uniform-limit entanglement:} When does a discrete descriptor map $\Phi_R: \cB \to \bigsqcup_\alpha K_R(\alpha)\times K_C(\alpha)$ induce a genuine unitary Wedderburn equivalence onto $\bigoplus_\alpha \cH_R^\alpha \otimes \cH_C^\alpha$, and when do non-rectangular gauge-fusion constraints generate strictly positive distillable entanglement and non-Markovian CMI even in a completely uniform Perron--Frobenius ground state?
+  \item \textbf{Algebraic strong subadditivity (SSA) and its failure:} Under what exact lattice-algebraic condition is $I_{\cM}(A:C\mid B) \ge 0$ guaranteed for all states $\rho$, and can $I_{\cM}(A:C\mid B)$ become strictly negative even when $\cM_B = \cM_{AB}\cap\cM_{BC}$, $\cM_{ABC} = \cM_{AB}\vee\cM_{BC}$, and trace-preserving conditional expectations commute?
+  \item \textbf{Center-choice dependence and Markov collapse:} For a fixed gauge-invariant state $\rho$ on an arbitrary-$L$ $\Z_N$ lattice gauge ladder, how are $I^{(E)}(A:C\mid B)$, $I^{(M)}(A:C\mid B)$, and $I^{(T)}(A:C\mid B)$ quantitatively ordered and bounded, and can a change of center make a genuinely non-Markovian state ($I^{(T)} > 0$) appear strictly Markovian ($I^{(E)} = 0$)?
+\end{enumerate}
+
+\subsection{Transparent Audit of Version 1 (\texttt{ARR-2026-7R7V1N2Y1K877A8T})}
+
+Version~1 of this record examined an operational pipeline on a fixed $L=4, \dim=8$ basis indexed by descriptors $(x,\mu)$ under an effective graph-Laplacian Hamiltonian $H = H_E + t_{\mathrm{mix}} L$. Independent hostile assessment of Version~1 identified six concrete mathematical and reproducibility deficiencies, every one of which is directly resolved and transcended in this Version~2:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Missing observable definitions and unreproducible artifacts:} Version~1 deferred the sector and interior/exterior key maps $(\alpha, k_R, k_C)$ to an unprinted external script, omitted the coupling value $g$, the singular-value cutoff $\varepsilon$, and the kNN tie-breaking/symmetrization rules, and retained figures and Table~1 from an unshipped file (\texttt{descs.pkl}). Version~2 prints every map, parameter, and canonical rule in full, replaces archival figures with newly generated exact figures, and ships a complete public MIT repository with green CI.
+  \item \textbf{Surjectivity gap in Version~1 Lemma~1:} Injectivity of $\Phi_R$ guarantees an isometric embedding $V_R: \cH \hookrightarrow \bigoplus_\alpha \cH_R^\alpha \otimes \cH_C^\alpha$, \emph{not} surjectivity onto the full direct sum; unitarity holds if and only if every sector satisfies the rectangularity condition $|S_\alpha| = d_R^\alpha d_C^\alpha$ (Theorem~\ref{thm:descriptor}).
+  \item \textbf{Unstated occupancy condition and perturbation misnomer in Version~1 Lemma~2:} Version~1 asserted that every sector matrix $M_\alpha$ at the uniform state $\ket{u}$ is a dense rank-1 all-ones matrix without assuming $|S_\alpha| = d_R^\alpha d_C^\alpha$, and mislabeled nondegenerate perturbation of the simple zero mode of a connected graph Laplacian as ``degenerate perturbation theory.'' Theorem~\ref{thm:descriptor} proves the exact rectangularity hypothesis and gives an explicit sparse-sector counterexample ($P=7/9 < 1$, $S_{\mathrm{dist}} > 0$); Theorem~\ref{thm:v1-pert} supplies the exact nondegenerate Rayleigh--Schr\"odinger expansion on $Q_3$.
+  \item \textbf{Unrecognized classical collapse and unconditional SSA on Appendix~A:} On Version~1's canonical basis, five of the six studied regions have $\min(d_R^\alpha, d_C^\alpha) = 1$, reducing $S_{\mathrm{alg}}$ to classical Shannon entropy of $(b_1, b_2, b_3)$. Contrary to Version~1's remark that SSA remained empirical, Theorem~\ref{thm:v1-ssa-haar} proves $I_{w=2}(\psi) = I_{\mathrm{cl}}(b_1:b_3) \ge 0$ and $I_{w=1}(\psi) \ge I_{\mathrm{cl}}(b_1:b_2\mid b_3) \ge 0$ unconditionally via Holevo's bound, alongside exact rational Haar expectations.
+  \item \textbf{Hamming tie-breaking structure:} Version~1's $k_{\mathrm{nn}}\in\{1,2,5\}$ ablations lacked a tie-breaking rule. Formal audit (Theorem~\ref{thm:v1-ssa-haar}) establishes that on the 10-bit descriptors every vertex has exactly $3$ neighbors at Hamming distance $4$, $2$ at distance $6$, and $2$ at distance $8$---so $k\in\{3,5\}$ have canonical tie-free shells, whereas $k\in\{1,2,4,6\}$ require explicit deterministic tie-breaking.
+  \item \textbf{Lack of genuine gauge dynamics, center comparison, or scaling:} Sections~\ref{sec:zn-ladders} and~\ref{sec:ks-fib} move decisively beyond the fixed 3-bit model to arbitrary-$L$ $\Z_N$ lattice gauge ladders, exact Kogut--Susskind dynamics, universal center-choice CMI bounds, negative-CMI counterexamples, and arbitrary-$L$ truncated $SU(2)_2$ Fibonacci fusion ladders.
+\end{enumerate}
+
+\subsection{Summary of Main Theorems and Organization}
+
+Table~\ref{tab:roadmap} summarizes the main theorems established in Sections~\ref{sec:wedderburn}--\ref{sec:ks-fib}. Section~\ref{sec:verification} documents the standalone Lean~4.36.0 formalization (45 audited theorems), the AST-audited zero-float SymPy/\texttt{pytest} suite, and honest scope boundaries separating finite-dimensional lattice subalgebras from Type~III continuum AQFT~\cite{Eriksson2026TypeIII} and $(3+1)$D Yang--Mills theory.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of Version~2 headline results and their formal verification coverage.}
+\label{tab:roadmap}
+\small
+\begin{tabular}{@{}llp{7.6cm}@{}}
+\toprule
+\textbf{Result} & \textbf{Setting} & \textbf{Core Mathematical Statement} \\
+\midrule
+Thm.~\ref{thm:wedderburn} & Arbitrary finite $\cM_R$ & Exact classical/distillable split, R\'enyi-2 purity law, and universal $n$-sector Cauchy--Schwarz floor $P(\rho,\cM_R)\ge(\sum_\alpha r_\alpha)^{-1}$. \\
+Thm.~\ref{thm:descriptor} & Descriptor maps $\Phi_R$ & Unitarity iff injective + rectangular ($|S_\alpha|=d_R^\alpha d_C^\alpha$); sparse-sector counterexample ($D=3$, $P=7/9$, $S_{\mathrm{dist}}=\ln 3 - \frac{2\sqrt{5}}{3}\ln\phi>0$). \\
+Thm.~\ref{thm:v1-ssa-haar} & v1 $L=4, \dim=8$ basis & Explicit $(\alpha,k_R,k_C)$, $(3,2,2)$ Hamming shells, unconditional SSA via Holevo deficit, exact Haar means ($\mathbb{E}[I_{w=1}]=\frac{1}{3}$, $\mathbb{E}[I_{\mathrm{sum}}]=\frac{323}{840}$). \\
+Thm.~\ref{thm:v1-pert} & $H_E + t_{\mathrm{mix}} L(Q_3)$ & Nondegenerate RS series: $E_0=\frac{15}{8}-\frac{207}{512t}$, $\PR=8-\frac{405}{64t^2}-\frac{405}{128t^3}$, $I_{w=1}=\frac{9}{2048t^2}$, $I_{w=2}=\frac{729}{2^{23}t^4}$, $S_{\mathrm{dist}}=\frac{81}{2^{24}t^4}\ln(\frac{2^{25}t^4}{81})$. \\
+Thm.~\ref{thm:zn-commuting} & Open $\Z_N$ ladder, all $L,N$ & Exact Gauss reduction ($\dim=N^L$); single-center nets ($T,E,M$) form exact commuting squares with unconditional algebraic SSA. \\
+Thm.~\ref{thm:neg-cmi} & 2-plaq.\ $\Z_N$ ladder, $N\ge 2$ & Gauge subalgebras $\cM_1=\Alg(B_1,X_{t_1})$, $\cM_2=\Alg(B_1,X_{r_1})$ satisfy $E_1E_2=E_{1\cap 2}$ yet $I_{\mathrm{alg}}(\ket{\psi_E})=-\ln N < 0$. \\
+Thm.~\ref{thm:center-sandwich} & Open $\Z_N$ ladder, all $L,N$ & Universal monotonicity $0\le I^{(E,M)}\le I^{(T)}$ and sharp ceiling $I^{(T)}-I^{(E,M)}\le 2\ln N$; GHZ Markov collapse and $2\ln N$ saturation witnesses. \\
+Prop.~\ref{prop:petz} & $L=3$ $|\mathrm{GHZ}_Z\rangle$ & Trivial-center Petz recovery fidelity equals $1/2 < 1$, whereas electric-center pinching collapses $I^{(E)}=0$. \\
+Thm.~\ref{thm:ks-duality} & $\Z_2$ KS ladder, all $L\ge 2$ & Exact Kramers--Wannier duality; uniform strong-coupling gap $\Delta_{\mathrm{KS}}=2g^2+O(g^{-2})$; $>80\times$ center CMI suppression near $g=1$. \\
+Thm.~\ref{thm:fib-ladder} & Truncated $SU(2)_2$ $\Gamma_L$ & Exact rank-2 cut purity $P_2(L,k)=1-\frac{2F_{k+1}F_k F_{L-k+1}F_{L-k}}{F_{L+2}^2}\to\frac{2+\sqrt{5}}{5}$; $4\times 4$ buffer $\det G_B(w)=\frac{F_w F_{w-1}^2 F_{w-2}}{F_{w+4}^4}$; CMI $\Theta(\phi^{-4w})$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ============================================================================
+\section{Wedderburn--CHR Subalgebras, Descriptor Factorizations, and Rectangularity}
+\label{sec:wedderburn}
+
+Let $\cH$ be a finite-dimensional complex Hilbert space and let $\cM_R \subset \cB(\cH)$ be a unital $*$-subalgebra. By the finite-dimensional Wedderburn--Artin theorem, there exists a unitary isomorphism
+\begin{equation}
+  U_R : \cH \;\xrightarrow{\;\sim\;}\; \bigoplus_{\alpha \in Z_R} \cH_R^\alpha \otimes \cH_C^\alpha,
+  \qquad \dim \cH_R^\alpha = d_R^\alpha \ge 1,\quad \dim \cH_C^\alpha = d_C^\alpha \ge 1,
+  \label{eq:wedderburn}
+\end{equation}
+under which $\cM_R \cong \bigoplus_{\alpha \in Z_R} \cB(\cH_R^\alpha) \otimes \1_{\cH_C^\alpha}$, its commutant is $\cM_R' \cong \bigoplus_{\alpha \in Z_R} \1_{\cH_R^\alpha} \otimes \cB(\cH_C^\alpha)$, and its center $Z(\cM_R) = \cM_R \cap \cM_R' \cong \bigoplus_{\alpha \in Z_R} \C P_\alpha$ is spanned by orthogonal central projections $\{P_\alpha\}_{\alpha \in Z_R}$ with $\sum_\alpha P_\alpha = \1_{\cH}$.
+
+Given any density operator $\rho \in \cB(\cH)$ ($\rho \ge 0$, $\Tr\rho = 1$), the unique state $\rho_{\cM_R} \in \cM_R$ satisfying $\Tr(\rho A) = \Tr_{\cM_R}(\rho_{\cM_R} A)$ for all $A \in \cM_R$ (with respect to the faithful canonical trace $\Tr_{\cM_R}(\bigoplus_\alpha A_\alpha \otimes \1_{d_C^\alpha}) \coloneqq \sum_\alpha \Tr_{\cH_R^\alpha}(A_\alpha)$) is block-diagonal:
+\begin{equation}
+  \rho_{\cM_R} = \bigoplus_{\alpha \in Z_R} p_\alpha\,\rho_R^\alpha,
+  \qquad p_\alpha \coloneqq \Tr(P_\alpha \rho),
+  \qquad \rho_R^\alpha \coloneqq \frac{1}{p_\alpha}\Tr_{\cH_C^\alpha}(P_\alpha \rho P_\alpha) \;\; (p_\alpha > 0).
+  \label{eq:reduced-alg-state}
+\end{equation}
+Throughout this paper, all entropies use natural logarithms ($\ln$, measured in nats).
+
+\begin{theorem}[Wedderburn--CHR Entropy Split and Universal R\'enyi-2 Purity Floor]
+\label{thm:wedderburn}
+For every density operator $\rho$ on $\cH$ and every unital $*$-subalgebra $\cM_R \subset \cB(\cH)$ with decomposition~\eqref{eq:wedderburn}, define the algebraic von Neumann entropy $S(\rho, \cM_R) \coloneqq -\Tr_{\cM_R}(\rho_{\cM_R}\ln\rho_{\cM_R})$ and the algebraic R\'enyi-2 purity $P(\rho, \cM_R) \coloneqq \Tr_{\cM_R}(\rho_{\cM_R}^2)$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Classical/distillable split:}
+  \begin{equation}
+    S(\rho, \cM_R) \;=\; \underbrace{-\sum_{\alpha : p_\alpha > 0} p_\alpha \ln p_\alpha}_{H_{\mathrm{cl}}(\rho,\cM_R)} \;+\; \underbrace{\sum_{\alpha : p_\alpha > 0} p_\alpha\, S(\rho_R^\alpha)}_{S_{\mathrm{dist}}(\rho,\cM_R)},
+    \label{eq:cl-dist-split}
+  \end{equation}
+  where $0 \le H_{\mathrm{cl}}(\rho,\cM_R) \le \ln |Z_R|$. If $\rho = \ketbra{\psi}{\psi}$ is pure, then $0 \le S_{\mathrm{dist}}(\rho,\cM_R) \le \sum_\alpha p_\alpha \ln r_\alpha$ with effective sector Schmidt rank $r_\alpha \coloneqq \min(d_R^\alpha, d_C^\alpha)$.
+  \item \emph{Exact R\'enyi-2 purity decomposition and Cauchy--Schwarz floor:}
+  \begin{equation}
+    P(\rho, \cM_R) \;=\; \sum_{\alpha \in Z_R} p_\alpha^2\,\Tr\!\bigl((\rho_R^\alpha)^2\bigr),
+    \qquad
+    \frac{1}{\sum_{\alpha \in Z_R} r_\alpha^{\mathrm{eff}}} \;\le\; P(\rho, \cM_R) \;\le\; 1,
+    \label{eq:purity-floor}
+  \end{equation}
+  where $r_\alpha^{\mathrm{eff}} = d_R^\alpha$ for general mixed $\rho$ and $r_\alpha^{\mathrm{eff}} = r_\alpha = \min(d_R^\alpha, d_C^\alpha)$ for every pure state $\rho = \ketbra{\psi}{\psi}$. Equality in the lower bound holds if and only if every $\rho_R^\alpha$ is maximally mixed on rank $r_\alpha^{\mathrm{eff}}$ and $p_\alpha = r_\alpha^{\mathrm{eff}} / \sum_\beta r_\beta^{\mathrm{eff}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Since $\rho_{\cM_R} = \bigoplus_\alpha p_\alpha \rho_R^\alpha$ is block-diagonal with $\Tr(\rho_R^\alpha)=1$,
+\[
+  -\sum_\alpha \Tr\!\bigl(p_\alpha \rho_R^\alpha \ln(p_\alpha \rho_R^\alpha)\bigr)
+  = -\sum_\alpha p_\alpha (\ln p_\alpha)\Tr(\rho_R^\alpha) - \sum_\alpha p_\alpha \Tr(\rho_R^\alpha \ln \rho_R^\alpha)
+  = H_{\mathrm{cl}} + S_{\mathrm{dist}}.
+\]
+For pure $\rho = \ketbra{\psi}{\psi}$, $P_\alpha\ket{\psi} \in \cH_R^\alpha\otimes\cH_C^\alpha$ has Schmidt rank at most $r_\alpha = \min(d_R^\alpha, d_C^\alpha)$, giving $S(\rho_R^\alpha) \le \ln r_\alpha$.
+
+(b) Block-diagonality gives $P(\rho,\cM_R) = \sum_\alpha p_\alpha^2 \Tr((\rho_R^\alpha)^2)$. Since the eigenvalues $\{\lambda_{\alpha,\ell}\}$ of $\rho_{\cM_R}$ are nonnegative and sum to $1$, $\sum_{\alpha,\ell}\lambda_{\alpha,\ell}^2 \le (\sum_{\alpha,\ell}\lambda_{\alpha,\ell})^2 = 1$ (Lean~4: \texttt{sum\_sq\_le\_sq\_sum}). For the lower bound, inside each sector $\rho_R^\alpha$ has at most $r_\alpha^{\mathrm{eff}}$ nonzero eigenvalues summing to $1$, so by Cauchy--Schwarz $\Tr((\rho_R^\alpha)^2) \ge 1/r_\alpha^{\mathrm{eff}}$. Applying weighted Cauchy--Schwarz across sectors yields
+\[
+  1 = \Bigl(\sum_{\alpha \in Z_R} p_\alpha\Bigr)^2
+  = \Bigl(\sum_{\alpha \in Z_R} \sqrt{r_\alpha^{\mathrm{eff}}}\,\frac{p_\alpha}{\sqrt{r_\alpha^{\mathrm{eff}}}}\Bigr)^2
+  \le \Bigl(\sum_{\alpha \in Z_R} r_\alpha^{\mathrm{eff}}\Bigr)\sum_{\alpha \in Z_R} \frac{p_\alpha^2}{r_\alpha^{\mathrm{eff}}}
+  \le \Bigl(\sum_{\alpha \in Z_R} r_\alpha^{\mathrm{eff}}\Bigr) P(\rho, \cM_R),
+\]
+proving~\eqref{eq:purity-floor} (formally verified for arbitrary finite lists in Lean~4: \texttt{cauchy\_schwarz\_list}, \texttt{purity\_floor\_normalized}).
+\end{proof}
+
+We now make rigorous the discrete descriptor construction used in Version~1 and pinpoint the exact hypotheses missing from Version~1 Lemmas~1 and~2.
+
+\begin{definition}[Descriptor-Induced Sector Map]
+Let $\cB = \{\ket{i}\}_{i=1}^D$ be an orthonormal basis of $\cH$. A \emph{descriptor map} for region $R$ consists of three functions $(\alpha, k_R, k_C)$ on $\cB$, defining $\Phi_R(i) \coloneqq (\alpha(i), k_R(i), k_C(i))$. For each sector value $\alpha \in Z_R \coloneqq \alpha(\cB)$, let $S_\alpha \coloneqq \{i \in \cB : \alpha(i) = \alpha\}$, $K_R(\alpha) \coloneqq \{k_R(i) : i \in S_\alpha\}$ with $d_R^\alpha = |K_R(\alpha)|$, and $K_C(\alpha) \coloneqq \{k_C(i) : i \in S_\alpha\}$ with $d_C^\alpha = |K_C(\alpha)|$. For any state $\ket{\psi} = \sum_{i=1}^D \psi_i\ket{i}$, define the $d_R^\alpha \times d_C^\alpha$ sector amplitude matrix
+\begin{equation}
+  (M_\alpha(\psi))_{r,c} \;\coloneqq\; \sum_{i \in S_\alpha :\, (k_R(i), k_C(i)) = (r, c)} \psi_i,
+  \qquad (r, c) \in K_R(\alpha) \times K_C(\alpha).
+  \label{eq:sector-matrix}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Isometry, Rectangularity Criterion, and Sparse-Sector Refutation of v1 Lemma~2]
+\label{thm:descriptor}
+Let $\Phi_R = (\alpha, k_R, k_C)$ be a descriptor map on an orthonormal basis $\cB$ of $\cH$ ($\dim\cH = D$), and define $V_R : \cH \to \widetilde{\cH}_R \coloneqq \bigoplus_{\alpha \in Z_R} \C^{K_R(\alpha)} \otimes \C^{K_C(\alpha)}$ by $V_R\ket{\psi} \coloneqq \bigoplus_\alpha M_\alpha(\psi)$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Isometry iff injectivity:} $V_R$ is a linear isometry (i.e., $\sum_\alpha \|M_\alpha(\psi)\|_F^2 = \|\psi\|_2^2$ for all $\ket{\psi} \in \cH$) if and only if $\Phi_R$ is injective on $\cB$. In this case, $S_{\mathrm{alg}}(\psi) \coloneqq -\sum_{\alpha,\ell} w_{\alpha,\ell}\ln w_{\alpha,\ell}$ (where $w_{\alpha,\ell}$ are the eigenvalues of $M_\alpha M_\alpha^\dagger$) equals the genuine von Neumann entropy $S(V_R\ketbra{\psi}{\psi}V_R^\dagger, \widetilde{\cM}_R)$ on the ambient algebra $\widetilde{\cM}_R = \bigoplus_\alpha \cB(\C^{K_R(\alpha)})\otimes\1$.
+  \item \emph{Unitarity iff rectangularity:} $V_R$ is unitary (surjective onto $\widetilde{\cH}_R$, hence inducing an intrinsic subalgebra $\cM_R = V_R^\dagger \widetilde{\cM}_R V_R \subset \cB(\cH)$) if and only if $\Phi_R$ is injective \emph{and} every sector satisfies the \emph{rectangularity (full-occupancy) condition}
+  \begin{equation}
+    |S_\alpha| \;=\; d_R^\alpha\, d_C^\alpha \qquad \forall\,\alpha \in Z_R.
+    \label{eq:rectangularity}
+  \end{equation}
+  \item \emph{Corrected uniform-limit theorem:} Suppose $\Phi_R$ is injective and satisfies~\eqref{eq:rectangularity}. Then at the uniform superposition $\ket{u} = D^{-1/2}\sum_{i=1}^D \ket{i}$, every $M_\alpha(\ket{u}) = D^{-1/2}\mathbf{1}_{d_R^\alpha}\mathbf{1}_{d_C^\alpha}^T$ has rank~$1$, so
+  \begin{equation}
+    S_{\mathrm{dist}}(\ket{u}, \cM_R) = 0, \qquad
+    S_{\mathrm{alg}}(\ket{u}, \cM_R) = -\sum_{\alpha \in Z_R} \frac{|S_\alpha|}{D}\ln\frac{|S_\alpha|}{D}, \qquad
+    P(\ket{u}, \cM_R) = \sum_{\alpha \in Z_R} \frac{|S_\alpha|^2}{D^2}.
+    \label{eq:rect-uniform}
+  \end{equation}
+  \item \emph{Sharp sparse-sector counterexample (necessity of rectangularity):} Condition~\eqref{eq:rectangularity} cannot be dropped. Take the minimal 2-cell truncated $SU(2)_2$ fusion basis $\cF_2 = \{(0,0), (0,1), (1,0)\}$ ($D = 3$, forbidding adjacent spin-$1$ excitations $(1,1)$) with single sector $\alpha \equiv 0$, $k_R(c_1,c_2)=c_1$, $k_C(c_1,c_2)=c_2$. Then $\Phi_R$ is injective with $d_R = d_C = 2$ and $|S_0| = 3 < 4 = d_R d_C$, and at $\ket{u} = \frac{1}{\sqrt{3}}(\ket{00}+\ket{01}+\ket{10})$,
+  \begin{equation}
+    M_0(\ket{u}) = \frac{1}{\sqrt{3}}\begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}, \qquad
+    G_0 = M_0 M_0^\dagger = \frac{1}{3}\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix},
+  \end{equation}
+  which has $\rank(G_0) = 2$, exact Schmidt weights $w_\pm = \frac{3\pm\sqrt{5}}{6} = \frac{\phi^{\pm 2}}{3}$ ($\phi = \frac{1+\sqrt{5}}{2}$), exact R\'enyi-2 purity $P(\ket{u}) = \frac{7}{9} < 1$, and strictly positive distillable quantum entropy
+  \begin{equation}
+    S_{\mathrm{dist}}(\ket{u}) \;=\; \ln 3 - \frac{2\sqrt{5}}{3}\ln\phi \;\approx\; 0.381264 \;>\; 0.
+    \label{eq:sparse-counterexample}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) On basis vectors, $V_R\ket{i} = e_{\alpha(i), k_R(i), k_C(i)}$. These images are orthonormal if and only if $\Phi_R$ is injective; otherwise two distinct basis vectors $i\neq j$ with $\Phi_R(i)=\Phi_R(j)$ give $\|V_R(\ket{i}-\ket{j})\|^2 = 0 \neq 2$. When injective, $V_R^\dagger V_R = \1_\cH$, and the eigenvalues of $\bigoplus_\alpha M_\alpha M_\alpha^\dagger$ coincide with those of $\rho_{\widetilde{\cM}_R}$ for $V_R\ketbra{\psi}{\psi}V_R^\dagger$.
+
+(b) Since $\dim \cH = \sum_\alpha |S_\alpha|$ and $\dim \widetilde{\cH}_R = \sum_\alpha d_R^\alpha d_C^\alpha$, and injectivity implies $|S_\alpha| \le d_R^\alpha d_C^\alpha$ for each $\alpha$, the isometry $V_R$ is surjective if and only if $|S_\alpha| = d_R^\alpha d_C^\alpha$ for every $\alpha$.
+
+(c) Under~\eqref{eq:rectangularity}, every entry of $M_\alpha(\ket{u})$ is occupied with amplitude $D^{-1/2}$, so $M_\alpha M_\alpha^\dagger = \frac{d_C^\alpha}{D} \mathbf{1}_{d_R^\alpha}\mathbf{1}_{d_R^\alpha}^T$ has $\Tr(G_\alpha)^2 = (d_R^\alpha d_C^\alpha / D)^2 = \Tr(G_\alpha^2)$ (Lean~4: \texttt{rank\_one\_rectangular\_gram\_identity}). Thus $G_\alpha$ has the single nonzero eigenvalue $|S_\alpha|/D$, yielding~\eqref{eq:rect-uniform}.
+
+(d) Direct multiplication gives $\Tr(G_0) = 1$, $\Tr(G_0^2) = \frac{4+1+1+1}{9} = \frac{7}{9} < 1$, and $\det(G_0) = \frac{2-1}{9} = \frac{1}{9}$ (Lean~4: \texttt{sparse\_corner\_counterexample\_exact}). The eigenvalues satisfy $w^2 - w + \frac{1}{9} = 0$, giving $w_\pm = \frac{3\pm\sqrt{5}}{6} = \frac{\phi^{\pm 2}}{3}$ since $\phi^2 = \frac{3+\sqrt{5}}{2}$ and $\phi^{-2} = \frac{3-\sqrt{5}}{2}$. Substituting into $-w_+\ln w_+ - w_-\ln w_-$ gives
+\[
+  -\frac{3+\sqrt{5}}{6}(2\ln\phi - \ln 3) - \frac{3-\sqrt{5}}{6}(-2\ln\phi - \ln 3) = \ln 3 - \frac{2\sqrt{5}}{3}\ln\phi. \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Resolution of Version~1 Proof Gaps]
+Theorem~\ref{thm:descriptor} closes both proof gaps noted in Version~1's assessments: injectivity alone produces an isometric embedding into $\widetilde{\cH}_R$ (not a unitary equivalence onto it), and dense rank-1 sector matrices at $\ket{u}$ require the rectangularity condition~\eqref{eq:rectangularity}. Section~\ref{sec:ks-fib} generalizes Example~(d) to all $L \ge 2$ on the Fibonacci fusion ladder $\Gamma_L$.
+\end{remark}
+
+%% ============================================================================
+\section{Complete Analytical Resolution of Version~1's \texorpdfstring{$L=4, \dim=8$}{L=4, dim=8} Benchmark}
+\label{sec:v1-resolution}
+
+We now give a fully self-contained specification and complete analytical solution of Version~1's $L=4, \dim=8$ canonical basis, eliminating every missing formula and parameter.
+
+\subsection{Explicit Descriptor Maps, Classical Collapse, Unconditional SSA, and Exact Haar Means}
+
+The canonical basis $\cB_8 = \{\ket{b_1, b_2, b_3} : (b_1, b_2, b_3) \in \{0,1\}^3\}$ assigns to each 3-bit configuration $b = (b_1, b_2, b_3)$ the boundary-cut tuple $x = (x_1, x_2, x_3)$ with $x_s = (b_s, b_s)$ ($s=1,2,3$) and cell parity labels $\mu = (\mu_1, \mu_2, \mu_3, \mu_4) = (b_1,\, b_1\oplus b_2,\, b_2\oplus b_3,\, b_3)$, flattened to the 10-bit string
+\begin{equation}
+  \mathbf{b}(b_1,b_2,b_3) = (b_1, b_1, b_2, b_2, b_3, b_3, b_1, b_1\oplus b_2, b_2\oplus b_3, b_3) \in \{0,1\}^{10}.
+  \label{eq:v1-bits}
+\end{equation}
+For any contiguous cell interval $R = [i..j] \subseteq \{1,2,3,4\}$, the \emph{exact closed-form descriptor map} $\Phi_R = (\alpha, k_R, k_C)$ omitted from Version~1 is:
+\begin{align}
+  \alpha(b; i, j) &\coloneqq \bigl(x_s : s \in \{i-1, j\} \cap \{1,2,3\}\bigr), \nonumber\\
+  k_R(b; i, j)    &\coloneqq \bigl((x_s)_{i \le s \le j-1},\; (\mu_p)_{i \le p \le j}\bigr), \label{eq:v1-keys}\\
+  k_C(b; i, j)    &\coloneqq \bigl((x_s)_{s \notin [i-1, j]},\; (\mu_p)_{p \notin [i, j]}\bigr). \nonumber
+\end{align}
+The two target algebraic CMI diagnostics on $\{1,2,3,4\}$ are
+\begin{align}
+  I_{w=1} &\coloneqq S_{\mathrm{alg}}(1..2) + S_{\mathrm{alg}}(2..3) - S_{\mathrm{alg}}(2) - S_{\mathrm{alg}}(1..3), \label{eq:v1-iw1}\\
+  I_{w=2} &\coloneqq S_{\mathrm{alg}}(1..3) + S_{\mathrm{alg}}(2..4) - S_{\mathrm{alg}}(2..3) - S_{\mathrm{alg}}(1..4), \qquad I_{\mathrm{sum}} \coloneqq I_{w=1} + I_{w=2}. \label{eq:v1-iw2}
+\end{align}
+
+\begin{table}[ht]
+\centering
+\caption{Explicit closed-form descriptor maps~\eqref{eq:v1-keys}, exact Wedderburn sector dimensions, functional collapse, and exact analytical Haar expectations for all six regions on Version~1's $L=4, \dim=8$ basis.}
+\label{tab:v1-regions}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Region $R$} & \textbf{Sector $\alpha$} & $|Z_R|$ & $(d_R^\alpha, d_C^\alpha)$ & $|S_\alpha|$ & \textbf{Exact $S_{\mathrm{alg}}(\psi)$} & \textbf{$S_{\mathrm{alg}}(\ket{u})$} & $\mathbb{E}_{\mathrm{Haar}}[S_{\mathrm{alg}}]$ \\
+\midrule
+$(1..2)$ & $b_2$       & $2$ & $(2,2)$ & $4$ & $H(b_2) + \sum_{b_2} p(b_2)S(\rho_{b_1}^{(b_2)})$ & $\ln 2$ & $\frac{533}{840}+\frac{1}{3} = \frac{271}{280}$ \\
+$(2..3)$ & $(b_1,b_3)$ & $4$ & $(2,1)$ & $2$ & $H(b_1, b_3)$ (classical) & $2\ln 2$ & $\frac{341}{280}$ \\
+$(2)$    & $(b_1,b_2)$ & $4$ & $(1,2)$ & $2$ & $H(b_1, b_2)$ (classical) & $2\ln 2$ & $\frac{341}{280}$ \\
+$(1..3)$ & $b_3$       & $2$ & $(4,1)$ & $4$ & $H(b_3)$ (classical) & $\ln 2$ & $\frac{533}{840}$ \\
+$(2..4)$ & $b_1$       & $2$ & $(4,1)$ & $4$ & $H(b_1)$ (classical) & $\ln 2$ & $\frac{533}{840}$ \\
+$(1..4)$ & $\emptyset$ & $1$ & $(8,1)$ & $8$ & $0$ (pure state) & $0$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Classical Collapse, Unconditional SSA via Holevo Deficit, Hamming Shells, and Exact Haar Expectations]
+\label{thm:v1-ssa-haar}
+For the canonical $L=4, \dim=8$ basis~\eqref{eq:v1-bits} equipped with descriptor maps~\eqref{eq:v1-keys}:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Injectivity, rectangularity, and 5/6 classical collapse:} Every $\Phi_R$ in Table~\ref{tab:v1-regions} is injective and satisfies $|S_\alpha| = d_R^\alpha d_C^\alpha$. Five of the six regions ($(2..3), (2), (1..3), (2..4), (1..4)$) have $\min(d_R^\alpha, d_C^\alpha) = 1$, collapsing $S_{\mathrm{alg}}(\psi)$ to the classical Shannon entropy of the boundary cut bits; only $R=(1..2)$ has a $2\times 2$ quantum block ($d_R^\alpha = d_C^\alpha = 2$) carrying $S_{\mathrm{dist}}(1..2) = \sum_{b_2} p(b_2) S(\rho_{b_1}^{(b_2)})$.
+  \item \emph{Unconditional strong subadditivity for every pure state $\ket{\psi} \in \C^8$:} Letting $p(b_1,b_2,b_3) = |\psi_{b_1,b_2,b_3}|^2$,
+  \begin{align}
+    I_{w=2}(\psi) &= H(b_1) + H(b_3) - H(b_1,b_3) = I_{\mathrm{cl}}(b_1 : b_3) \;\ge\; 0, \label{eq:v1-iw2-exact}\\
+    I_{w=1}(\psi) &= I_{\mathrm{cl}}(b_1 : b_2 \mid b_3) + \sum_{b_2 \in \{0,1\}} p(b_2)\,\underbrace{\Bigl[S(\rho_{b_1}^{(b_2)}) - I_{\mathrm{cl}}(b_1 : b_3 \mid b_2)\Bigr]}_{\Delta_{\mathrm{Holevo}}^{(b_2)}(\psi) \,\ge\, 0} \;\ge\; 0. \label{eq:v1-iw1-holevo}
+  \end{align}
+  \item \emph{Exact Hamming-shell multiplicities and tie-breaking:} For every state $i \in \cB_8$, the 10-bit Hamming distances $d_H(\mathbf{b}(i), \mathbf{b}(j))$ ($j \neq i$) consist of exactly $3$ neighbors at $d_H = 4$ (equivalent to single-bit flips in $(b_1,b_2,b_3)$, i.e.\ the 3-cube $Q_3$), $2$ neighbors at $d_H = 6$ (adjacent 2-bit flips $(b_1,b_2)$ and $(b_2,b_3)$), and $2$ neighbors at $d_H = 8$ (flips $(b_1,b_3)$ and $(b_1,b_2,b_3)$). Hence $k \in \{3, 5\}$ define unique canonical $k$-regular graphs, whereas $k \in \{1, 2, 4, 6\}$ exhibit ties that must be broken deterministically (canonical rule: lexicographic order on $(b_1,b_2,b_3)$ followed by symmetric union $A_{ij} = \max(\tilde{A}_{ij}, \tilde{A}_{ji})$).
+  \item \emph{Exact analytical Haar expectations:} Over Haar-random pure states $\ket{\psi} \in \C^8$, using the Dirichlet expectation $\mathbb{E}[H_{\mathrm{Sh}}(\mathrm{Dir}(n_1,\dots,n_m))] = H_D - \sum_k \frac{n_k}{D} H_{n_k}$ ($H_n = \sum_{j=1}^n \frac{1}{j}$) and Page's exact $2\times 2$ entanglement entropy $\mathbb{E}_{\mathrm{Haar}}[S(\rho_{2\times 2})] = \frac{1}{3}$~\cite{Page1993},
+  \begin{equation}
+    \mathbb{E}_{\mathrm{Haar}}[I_{w=1}] = \frac{1}{3}, \qquad
+    \mathbb{E}_{\mathrm{Haar}}[I_{w=2}] = \frac{43}{840}, \qquad
+    \mathbb{E}_{\mathrm{Haar}}[I_{\mathrm{sum}}] = \frac{323}{840} \approx 0.384524.
+    \label{eq:v1-haar}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) and (c) follow by exhaustive evaluation over all $8$ basis states (formally verified in Lean~4: \texttt{v1\_desc\_\allowbreak injective\_all\_regions}, \texttt{v1\_sector\_\allowbreak dimensions\_\allowbreak and\_collapse}, \texttt{v1\_hamming\_\allowbreak shell\_multiplicities}, and \texttt{v1\_hamming4\_iff\_q3}). Notice that for $(2..3)$ with fixed $(b_1,b_3)$, the exterior key $k_C$ is fixed by $(b_1,b_3)$ while $b_2$ varies in $k_R$, giving $d_R=2, d_C=1$; similarly $(2)$ has fixed $(b_1,b_2)$ so $\mu_2 = b_1\oplus b_2$ is fixed ($d_R=1$) while $b_3$ varies in $k_C$ ($d_C=2$).
+
+(b) Equation~\eqref{eq:v1-iw2-exact} is immediate from Table~\ref{tab:v1-regions}. For $I_{w=1}$, substituting Table~\ref{tab:v1-regions} yields
+\begin{align*}
+  I_{w=1}(\psi)
+  &= H(b_2) + \sum_{b_2} p(b_2) S(\rho_{b_1}^{(b_2)}) + H(b_1,b_3) - H(b_1,b_2) - H(b_3) \\
+  &= \bigl[H(b_1\mid b_3) - H(b_1\mid b_2, b_3)\bigr] \\
+  &\quad + \sum_{b_2} p(b_2)\Bigl[S(\rho_{b_1}^{(b_2)}) - \bigl(H(b_1\mid b_2) - H(b_1\mid b_2, b_3)\bigr)\Bigr],
+\end{align*}
+which is~\eqref{eq:v1-iw1-holevo} (algebraic identity verified in Lean~4: \texttt{v1\_holevo\_ssa\_algebraic\_identity}). The first bracket is the nonnegative classical CMI $I_{\mathrm{cl}}(b_1:b_2\mid b_3) \ge 0$. Inside each $b_2$ sector, the normalized bipartite state $\ket{\psi^{(b_2)}} = p(b_2)^{-1/2}\sum_{b_1,b_3} \psi_{b_1,b_2,b_3}\ket{b_1}\ket{b_3}$ is pure, so $S(\rho_{b_1}^{(b_2)}) = S(\rho_{b_3}^{(b_2)})$. Conditioning $\ket{\psi^{(b_2)}}$ on $b_1$ produces an ensemble $\{p(b_1\mid b_2), \ket{\phi_{b_1}^{(b_2)}}\}$ of pure states on $b_3$ with average state $\rho_{b_3}^{(b_2)}$ and Holevo quantity $\chi = S(\rho_{b_3}^{(b_2)}) = S(\rho_{b_1}^{(b_2)})$. Measuring $b_3$ in the computational basis yields accessible classical mutual information $I_{\mathrm{cl}}(b_1:b_3\mid b_2) = H(b_1\mid b_2) - H(b_1\mid b_2,b_3) \le \chi$ by Holevo's theorem, whence $\Delta_{\mathrm{Holevo}}^{(b_2)}(\psi) \ge 0$.
+
+(d) For a Haar-random pure state in $\C^D$, the squared-norm sector weights $(p_1,\dots,p_m)$ with sector dimensions $(n_1,\dots,n_m)$ follow $\mathrm{Dir}(n_1,\dots,n_m)$, giving exact Shannon expectation $H_D - \sum_k \frac{n_k}{D} H_{n_k}$. With $H_8 = \frac{761}{280}$, $H_4 = \frac{25}{12}$, $H_2 = \frac{3}{2}$, we obtain $\mathbb{E}[H(b_1)] = \mathbb{E}[H(b_3)] = H_8 - H_4 = \frac{533}{840}$ and $\mathbb{E}[H(b_1,b_2)] = \mathbb{E}[H(b_1,b_3)] = H_8 - H_2 = \frac{341}{280}$. For $R=(1..2)$, the normalized state inside each 4-dimensional $b_2$ sector is independent of $p(b_2)$ and Haar-random on $\C^2\otimes\C^2$, whose exact average entanglement entropy is Page's constant $H_4 - H_2 - \frac{2-1}{2\cdot 2} = \frac{1}{3} + \frac{1}{4} - \frac{1}{4} = \frac{1}{3}$. Thus $\mathbb{E}[S_{\mathrm{alg}}(1..2)] = \frac{533}{840} + \frac{1}{3} = \frac{271}{280}$. Substituting into~\eqref{eq:v1-iw1}--\eqref{eq:v1-iw2}, the classical terms cancel identically in $\mathbb{E}[I_{w=1}] = \frac{1}{3}$, while $\mathbb{E}[I_{w=2}] = 2\cdot\frac{533}{840} - \frac{341}{280} = \frac{43}{840}$ and $\mathbb{E}[I_{\mathrm{sum}}] = \frac{323}{840}$ (Lean~4: \texttt{v1\_haar\_exact\_expectations}).
+\end{proof}
+
+\subsection{Exact Nondegenerate Perturbation Theory on \texorpdfstring{$Q_3$}{Q3} and Rational Asymptotics}
+
+Following Version~1 with explicitly fixed coupling $g = 1$ and $k=3, \alpha_w = 0$, the Hamiltonian is
+\begin{equation}
+  H(t_{\mathrm{mix}}) = H_E + t_{\mathrm{mix}}\, L(Q_3), \qquad
+  H_E = \diag\!\left(\frac{3}{8}\|\mathbf{b}(i)\|_1\right)_{i=0}^{7} = \diag\!\left(0,\tfrac{3}{2},\tfrac{3}{2},\tfrac{9}{4},\tfrac{3}{2},3,\tfrac{9}{4},3\right),
+  \label{eq:v1-ham}
+\end{equation}
+where $L(Q_3) = 3\1_8 - A(Q_3)$ is the combinatorial Laplacian of the 3-cube $Q_3$ ($12$ edges, $3$-regular).
+
+\begin{theorem}[Exact Nondegenerate Perturbation Laws on $Q_3$]
+\label{thm:v1-pert}
+Let $\varepsilon \coloneqq 1/t_{\mathrm{mix}} > 0$. The operator $L(Q_3)$ has exact eigenvalues $2|S|$ on the Walsh--Hadamard orthonormal basis $\ket{\chi_S} = 8^{-1/2}\sum_{b\in\{0,1\}^3} (-1)^{S\cdot b}\ket{b}$ ($S \in \{0,1\}^3$), so its lowest eigenvalue $0$ is \emph{simple} (unique zero mode $\ket{u} = \ket{\chi_{000}}$, spectral gap $\Delta_L = 2$). Nondegenerate Rayleigh--Schr\"odinger perturbation theory of $L(Q_3) + \varepsilon H_E$ yields:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Exact Walsh--Hadamard coupling spectrum:} $\bra{\chi_S}H_E\ket{u}$ equals $\frac{15}{8}$ for $S=(0,0,0)$, $-\frac{9}{16}$ for $S\in\{(1,0,0),(0,0,1)\}$, $-\frac{3}{8}$ for $S=(0,1,0)$, $-\frac{3}{16}$ for $S\in\{(1,1,0),(0,1,1)\}$, and vanishes identically for $S \in \{(1,0,1),(1,1,1)\}$.
+  \item \emph{Exact rational energy and participation-ratio asymptotics:}
+  \begin{equation}
+    E_0(t_{\mathrm{mix}}) = \frac{15}{8} - \frac{207}{512\,t_{\mathrm{mix}}} + O(t_{\mathrm{mix}}^{-2}), \qquad
+    \PR(t_{\mathrm{mix}}) = 8 - \frac{405}{64\,t_{\mathrm{mix}}^2} - \frac{405}{128\,t_{\mathrm{mix}}^3} + O(t_{\mathrm{mix}}^{-4}).
+    \label{eq:v1-e0-pr}
+  \end{equation}
+  \item \emph{Exact CMI hierarchy and non-analytic quantum distillable tail:} Because $H_E$ contains direct nearest-neighbor parity couplings $b_1\oplus b_2$ and $b_2\oplus b_3$ (modes $S=(1,1,0),(0,1,1)$) but no direct $(b_1,b_3)$ coupling ($c_{101}=0$), the two CMI diagnostics separate by two powers of $t_{\mathrm{mix}}^{-1}$:
+  \begin{align}
+    I_{w=1}(t_{\mathrm{mix}}) &= \frac{9}{2048\,t_{\mathrm{mix}}^2} + O\!\left(\frac{\ln t_{\mathrm{mix}}}{t_{\mathrm{mix}}^4}\right), \qquad
+    I_{w=2}(t_{\mathrm{mix}}) = \frac{729}{8388608\,t_{\mathrm{mix}}^4} + O(t_{\mathrm{mix}}^{-5}), \label{eq:v1-cmi-asymp}\\
+    \det M_{b_2}(\psi_0) &= \frac{9}{8192\,t_{\mathrm{mix}}^2} + O(t_{\mathrm{mix}}^{-3}), \nonumber\\
+    S_{\mathrm{dist}}(1..2) &= \frac{81}{16777216\,t_{\mathrm{mix}}^4}\ln\!\left(\frac{33554432\,t_{\mathrm{mix}}^4}{81}\right) + O(t_{\mathrm{mix}}^{-4}). \label{eq:v1-sdist-asymp}
+  \end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $Q_3$ is connected, $\bra{v}L(Q_3)\ket{v} = \sum_{(i,j)\in E(Q_3)} (v_i - v_j)^2 = 0$ implies $v$ is constant (Lean~4: \texttt{q3\_laplacian\_unique\_zero\_mode}), so $0$ is a simple eigenvalue and nondegenerate Rayleigh--Schr\"odinger theory applies. Expanding the unnormalized ground state $\ket{\tilde{\psi}(\varepsilon)} = \ket{u} + \varepsilon\ket{\phi_1} + \varepsilon^2\ket{\phi_2} + O(\varepsilon^3)$ with $\ket{\phi_1} = -L^+ H_E\ket{u}$ and $\ket{\phi_2} = -L^+(H_E - E_0^{(0)}\1)\ket{\phi_1}$ gives $E_0^{(0)} = \frac{15}{8}$ and $E_0^{(1)} = -\sum_{S\neq 0} c_S^2/(2|S|) = -\frac{207}{512}$ (Lean~4: \texttt{v1\_walsh\_hadamard\_spectrum}, \texttt{v1\_perturbation\_f\_and\_energy}). Writing $\ket{\phi_1} = -8^{-1/2}f$ with $32 f = (-27,-6,-9,6,-6,15,6,21)$ ($\sum f_i = 0$, $\sum f_i^2 = \frac{1620}{1024} = \frac{405}{256}$), expanding $\|\tilde{\psi}\|_2^4 / \sum_i \tilde{\psi}_i^4$ through $O(\varepsilon^3)$ yields $\PR = 8 - 4(\sum f_i^2)\varepsilon^2 - \frac{405}{128}\varepsilon^3 + O(\varepsilon^4) = 8 - \frac{405}{64}\varepsilon^2 - \frac{405}{128}\varepsilon^3 + O(\varepsilon^4)$ (Lean~4: \texttt{v1\_perturbation\_pr\_coeff}; full second-order term verified symbolically in \texttt{src/exact\_verify.py}). Expanding the marginal probabilities $p(b_1,b_2,b_3) = \tilde{\psi}_b^2/\|\tilde{\psi}\|_2^2$ through $O(\varepsilon^4)$ into the Shannon expansion $H(p) = \ln K - \frac{1}{K}\sum_k (1+d_k)\ln(1+d_k)$ produces~\eqref{eq:v1-cmi-asymp}. For $R=(1..2)$, each $2\times 2$ matrix $M_{b_2}$ has $\det M_{b_2} = \frac{9}{8192}\varepsilon^2 + O(\varepsilon^3)$ and $\Tr(M_{b_2} M_{b_2}^\dagger) = \frac{1}{2} + O(\varepsilon)$, so its minor Schmidt weight is $w_- = (\det M_{b_2})^2 / p(b_2) = \frac{81}{33554432}\varepsilon^4 + O(\varepsilon^5)$; summing $-w_-\ln w_-$ over $b_2\in\{0,1\}$ gives~\eqref{eq:v1-sdist-asymp}.
+\end{proof}
+
+At $t_{\mathrm{mix}} = 100$ ($g=1$), Theorem~\ref{thm:v1-pert} predicts $\PR = 7.99936402$ (exact ED: $7.99936406$), $E_0 = 1.870957$ (ED: $1.870949$), $I_{w=1} = 4.3945\times 10^{-7}$ (ED: $4.3942\times 10^{-7}$), $S_{\mathrm{dist}}(1..2) = 3.23\times 10^{-11}$, and $I_{w=2} = 8.6904\times 10^{-13}$ (ED: $8.6908\times 10^{-13}$), accounting for Version~1's canonical-basis point ($\PR=7.9994, I_{\mathrm{sum}}=4.4\times 10^{-7}$) down to exact rational coefficients (Figure~\ref{fig:v1-asymp}).
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig1_v1_asymptotics.pdf}
+  \caption{Exact diagonalization of $H(t_{\mathrm{mix}}) = H_E + t_{\mathrm{mix}} L(Q_3)$ ($g=1$) versus the closed-form rational Rayleigh--Schr\"odinger asymptotics of Theorem~\ref{thm:v1-pert} and the exact analytical Haar expectations of Theorem~\ref{thm:v1-ssa-haar}.}
+  \label{fig:v1-asymp}
+\end{figure}
+
+%% ============================================================================
+\section{Arbitrary-\texorpdfstring{$L$ $\Z_N$}{L ZN} Lattice Gauge Ladders: Center Choices, Exact SSA, and Negative-CMI Counterexamples}
+\label{sec:zn-ladders}
+
+We now move beyond the fixed 8-dimensional model to genuine lattice gauge theories of arbitrary length $L \ge 2$ and arbitrary Abelian gauge group $\Z_N$ ($N \ge 2$).
+
+\subsection{Exact Gauss-Law Reduction and Factorizing Single-Center Commuting Squares}
+
+Consider an open quasi-1D ladder of $L$ square plaquettes $p \in \{0, 1, \dots, L-1\}$, with top horizontal links $t_p$, bottom horizontal links $b_p$, and vertical rungs $r_0, r_1, \dots, r_L$. The lattice has $E = 3L + 1$ links and $V = 2L + 2$ vertices. Each link $e$ carries a $\Z_N$ Hilbert space $\C^N$ with unitary clock and shift operators $Z_e, X_e$ satisfying $Z_e^N = X_e^N = \1$ and $X_e Z_e = \omega Z_e X_e$ ($\omega = e^{2\pi i/N}$). At every vertex $v$, the Gauss-law generator $G_v = \prod_{e \ni v} X_e^{\epsilon(v,e)}$ (with $\epsilon = +1$ for outgoing and $-1$ for incoming oriented links) satisfies $\prod_v G_v = \1$, leaving exactly $V - 1 = 2L + 1$ independent constraints. Hence the gauge-invariant subspace $\cH_{\mathrm{phys}} = \{\ket{\psi} : G_v\ket{\psi} = \ket{\psi}\;\forall v\}$ has exact dimension
+\begin{equation}
+  \dim \cH_{\mathrm{phys}} = N^{E - (V-1)} = N^{(3L+1)-(2L+1)} = N^L,
+  \label{eq:zn-dim}
+\end{equation}
+and is unitarily isomorphic to $(\C^N)^{\otimes L}$ in the simultaneous eigenbasis $\ket{m_0,\dots,m_{L-1}}_Z$ of the $L$ commuting plaquette Wilson-loop operators $B_p = Z_{r_p} Z_{t_p} Z_{r_{p+1}}^\dagger Z_{b_p}^\dagger$ (Lean~4: \texttt{zn\_ladder\_dof\_count}). In this plaquette representation, each horizontal link shift acts on a single plaquette ($X_{t_p} = X_p$, $X_{b_p} = X_p^\dagger$, $X_{r_0} = X_0$, $X_{r_L} = X_{L-1}^\dagger$), while every interior shared rung acts as a two-plaquette operator $X_{r_p} = X_{p-1}^\dagger X_p$ ($1 \le p \le L-1$).
+
+Now let $R = [a..b] \subseteq \{0,\dots,L-1\}$ be a contiguous block of plaquettes. The three canonical CHR center prescriptions~\cite{CasiniHuertaRosabal2014} define explicit gauge-invariant $*$-subalgebras of $\cB(\cH_{\mathrm{phys}})$:
+\begin{align}
+  \cM_R^{(T)} &\coloneqq \bigotimes_{p \in [a..b]} M_N(p) \quad\text{(trivial center: $Z(\cM_R^{(T)}) = \C\1$)}, \label{eq:chr-T}\\
+  \cM_R^{(E)} &\coloneqq \Alg\bigl(\{B_p, X_{t_p}\}_{p \in [a..b]} \cup \{X_{r_a}\text{ if }a>0,\; X_{r_{b+1}}\text{ if }b<L-1\}\bigr) \nonumber\\
+              &\phantom{:}= \C[X_{a-1}]^{\delta_{a>0}} \otimes \cM_R^{(T)} \otimes \C[X_{b+1}]^{\delta_{b<L-1}} \quad\text{(electric center)}, \label{eq:chr-E}\\
+  \cM_R^{(M)} &\coloneqq \C[Z_{a-1}]^{\delta_{a>0}} \otimes \cM_R^{(T)} \otimes \C[Z_{b+1}]^{\delta_{b<L-1}} \quad\text{(magnetic center)}. \label{eq:chr-M}
+\end{align}
+Equation~\eqref{eq:chr-E} follows directly from the link algebra: combining $X_{t_a} = X_a$ with the boundary rung $X_{r_a} = X_{a-1}^\dagger X_a$ isolates the classical electric flux $X_{a-1} \in Z(\cM_R^{(E)})$, and likewise $X_{b+1} \in Z(\cM_R^{(E)})$ on the right boundary; \eqref{eq:chr-M} is its exact Kramers--Wannier dual under the discrete Fourier transform $F_N : X_p \leftrightarrow Z_p$.
+
+\begin{theorem}[Factorizing Commuting Squares and Unconditional Algebraic SSA on $\Z_N$ Ladders]
+\label{thm:zn-commuting}
+Fix any $L \ge 3$, $N \ge 2$, and any contiguous tripartition $A = [0..a-1]$, $B = [a..b]$, $C = [b+1..L-1]$ ($1 \le a \le b \le L-2$). For each consistent single-center prescription $\bullet \in \{T, E, M\}$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item The four subalgebras form an exact lattice square: $\cM_{AB}^{(\bullet)} \cap \cM_{BC}^{(\bullet)} = \cM_B^{(\bullet)}$ and $\cM_{AB}^{(\bullet)} \vee \cM_{BC}^{(\bullet)} = \cM_{ABC}^{(\bullet)} = \cB(\cH_{\mathrm{phys}})$.
+  \item The canonical trace-preserving conditional expectations satisfy the commuting-square law $\cE_{AB}^{(\bullet)} \circ \cE_{BC}^{(\bullet)} = \cE_{BC}^{(\bullet)} \circ \cE_{AB}^{(\bullet)} = \cE_B^{(\bullet)}$, factoring site-by-site across $s \in \{0,\dots,L-1\}$.
+  \item Algebraic strong subadditivity $I^{(\bullet)}(A:C\mid B) \ge 0$ holds unconditionally for \emph{every} state $\rho$ on $\cH_{\mathrm{phys}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a)--(b) For $\bullet = T$, the assertions are standard tensor-product identities. For $\bullet = E$ (and identically for $\bullet = M$ by Fourier duality), assign to each site $s \in \{0,\dots,L-1\}$ its local algebra type in $\{\C\1,\, \C[X_s],\, M_N(s)\}$. By~\eqref{eq:chr-E}:
+\[
+  \cM_{AB}^{(E)} \text{ has } M_N \text{ on } [0..b],\; \C[X] \text{ on } b+1;\qquad
+  \cM_{BC}^{(E)} \text{ has } \C[X] \text{ on } a-1,\; M_N \text{ on } [a..L-1].
+\]
+Intersecting site-by-site gives $M_N \cap \C\1 = \C\1$ on $[0..a-2]$, $M_N \cap \C[X] = \C[X]$ on $a-1$, $M_N \cap M_N = M_N$ on $[a..b]$, $\C[X] \cap M_N = \C[X]$ on $b+1$, and $\C\1 \cap M_N = \C\1$ on $[b+2..L-1]$---which is identically $\cM_B^{(E)}$. Likewise the site-wise join is $M_N$ on every site $s \in \{0,\dots,L-1\}$ (formally verified for all $L,a,b,s$ in Lean~4: \texttt{zn\_chr\_exact\_intersection}, \texttt{zn\_chr\_exact\_join}, \texttt{zn\_chr\_commuting\_square\_site}). Since the local trace-preserving conditional expectations $\{\tau_s, \mathcal{D}_{X,s}, \id_s\}$ form a commuting chain $\tau_s \circ \mathcal{D}_{X,s} = \tau_s$, their tensor products satisfy $\cE_{AB}^{(E)} \circ \cE_{BC}^{(E)} = \cE_B^{(E)}$.
+
+(c) Write $A = A_{\mathrm{in}} A_\partial$ ($A_\partial = \{a-1\}$) and $C = C_\partial C_{\mathrm{in}}$ ($C_\partial = \{b+1\}$). Let $X_L = \mathcal{D}_{X,a-1}(A_\partial)$ and $X_R = \mathcal{D}_{X,b+1}(C_\partial)$ denote the classical registers produced by $X$-basis pinching on the boundary sites. Then for any state $\rho_{ABC}$,
+\begin{align}
+  S(\rho, \cM_{AB}^{(E)}) &= S(A B X_R), &
+  S(\rho, \cM_{BC}^{(E)}) &= S(X_L B C), \nonumber\\
+  S(\rho, \cM_B^{(E)})    &= S(X_L B X_R), &
+  S(\rho, \cM_{ABC}^{(E)}) &= S(ABC).
+  \label{eq:E-as-pinched}
+\end{align}
+Introduce the Stinespring isometric dilations $V_L : \cH_{A_\partial} \to \cH_{A_\partial}\otimes\cH_{E_L}$ ($V_L\ket{x}_X = \ket{x}_X\otimes\ket{x}_{E_L}$) and $V_R : \cH_{C_\partial} \to \cH_{C_\partial}\otimes\cH_{E_R}$ ($V_R\ket{y}_X = \ket{y}_X\otimes\ket{y}_{E_R}$), and set $\tilde{\rho} \coloneqq (V_L\otimes\1_B\otimes V_R)\,\rho\,(V_L^\dagger\otimes\1_B\otimes V_R^\dagger)$ on $\cH_A\otimes\cH_{E_L}\otimes\cH_B\otimes\cH_{E_R}\otimes\cH_C$. Tracing out $C_\partial$ from $V_R\ketbra{y}{y'}V_R^\dagger$ yields $\delta_{y,y'}\ketbra{y}{y}_{E_R}$ (exact $X$-pinching onto $E_R$), and symmetrically tracing out $A_\partial$ yields exact $X$-pinching onto $E_L$. Since $V_L$ is an isometry acting strictly on $A E_L$, $V_R$ is an isometry acting strictly on $E_R C$, and $V_L\otimes\1_B\otimes V_R$ is a global isometry, unitary invariance of von Neumann entropy gives
+\begin{align*}
+  S(A E_L B E_R)_{\tilde{\rho}} &= S(AB X_R)_\rho = S(\rho, \cM_{AB}^{(E)}), &
+  S(E_L B E_R C)_{\tilde{\rho}} &= S(X_L BC)_\rho = S(\rho, \cM_{BC}^{(E)}), \\
+  S(E_L B E_R)_{\tilde{\rho}}   &= S(X_L B X_R)_\rho = S(\rho, \cM_B^{(E)}), &
+  S(A E_L B E_R C)_{\tilde{\rho}} &= S(ABC)_\rho = S(\rho, \cM_{ABC}^{(E)}).
+\end{align*}
+Applying standard tensor-product quantum strong subadditivity to the tripartition $(\widetilde{A}, \widetilde{B}, \widetilde{C}) = (A,\, E_L B E_R,\, C)$ of $\tilde{\rho}$ immediately gives
+\begin{equation}
+  I^{(E)}(A:C\mid B)_\rho \;=\; I(A : C \mid E_L B E_R)_{\tilde{\rho}} \;\ge\; 0.
+  \label{eq:stinespring-ssa}
+\end{equation}
+The magnetic-center case $\bullet = M$ follows identically by $X \leftrightarrow Z$ Fourier duality.
+\end{proof}
+
+\subsection{Exact Gauge-Theoretic Negative Algebraic CMI Counterexample}
+
+A natural question is whether the commuting-square condition $\cE_1 \circ \cE_2 = \cE_{\cM_1\cap\cM_2}$ alone suffices for algebraic SSA. Theorem~\ref{thm:neg-cmi} proves that the answer is \textbf{no}---even on the exact strong-coupling vacuum of the smallest 2-plaquette $\Z_N$ lattice gauge ladder!
+
+\begin{theorem}[Gauge-Theoretic Negative Algebraic CMI on the 2-Plaquette $\Z_N$ Electric Vacuum]
+\label{thm:neg-cmi}
+Consider the 2-plaquette open $\Z_N$ lattice gauge ladder ($L=2$, $N \ge 2$, $\cH_{\mathrm{phys}} \cong \C^N_1 \otimes \C^N_2$) and its two legitimate gauge-invariant $*$-subalgebras
+\begin{equation}
+  \cM_1 \coloneqq \Alg(B_1, X_{t_1}) = M_N(1)\otimes\1_2, \qquad
+  \cM_2 \coloneqq \Alg(B_1, X_{r_1}) = \mathrm{CNOT}_N\,\cM_1\,\mathrm{CNOT}_N^\dagger,
+  \label{eq:neg-cmi-algs}
+\end{equation}
+where $\mathrm{CNOT}_N\ket{j,k}_Z = \ket{j, (j+k)\bmod N}_Z$ maps $X_1 \mapsto X_1 X_2$ (the shared rung electric operator $X_{r_1}$ up to orientation) while fixing $B_1 = Z_1$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item $\cM_1 \cap \cM_2 = \C[B_1]$ ($\dim N$) and $\cM_1 \vee \cM_2 = M_N(1)\otimes\C[X_2]$ ($\dim N^3$).
+  \item The canonical trace-preserving conditional expectations commute: $\cE_{\cM_1}\circ\cE_{\cM_2} = \cE_{\cM_2}\circ\cE_{\cM_1} = \cE_{\cM_1\cap\cM_2}$.
+  \item Nevertheless, on the exact strong-coupling ($g\to\infty$) electric vacuum $\ket{\psi_E} = \ket{+_N}_1\otimes\ket{+_N}_2 = N^{-1}\sum_{j,k=0}^{N-1}\ket{j,k}_Z$, the algebraic entropies are
+  \begin{equation}
+    S(\ket{\psi_E},\cM_1) = 0, \quad
+    S(\ket{\psi_E},\cM_2) = 0, \quad
+    S(\ket{\psi_E},\cM_1\cap\cM_2) = \ln N, \quad
+    S(\ket{\psi_E},\cM_1\vee\cM_2) = 0,
+  \end{equation}
+  yielding strictly negative algebraic conditional mutual information for every $N \ge 2$:
+  \begin{equation}
+    I_{\mathrm{alg}}(\cM_1, \cM_2; \ket{\psi_E}) \;=\; 0 + 0 - \ln N - 0 \;=\; -\ln N \;<\; 0,
+    \label{eq:neg-cmi-val}
+  \end{equation}
+  and exact R\'enyi-2 purity ratio $P(\cM_1\cap\cM_2)P(\cM_1\vee\cM_2) = \frac{1}{N} < 1 = P(\cM_1)P(\cM_2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) In the generalized Pauli basis $\{Z_1^a X_1^b \otimes Z_2^c X_2^d\}$, $\cM_1 = \operatorname{span}\{Z_1^a X_1^b \otimes \1_2\}$ and $\cM_2 = \operatorname{span}\{Z_1^a X_1^b \otimes X_2^b\}$. A linear combination lies in both iff $b = 0$, giving $\cM_1 \cap \cM_2 = \operatorname{span}\{Z_1^a \otimes \1_2\} = \C[B_1]$. Their generated algebra contains $Z_1, X_1,$ and $X_1^\dagger (X_1 X_2) = X_2$, giving $\cM_1\vee\cM_2 = M_N(1)\otimes\C[X_2]$.
+
+(b) Because the generalized Pauli basis is Hilbert--Schmidt orthogonal, $\cE_{\cM_1}$ retains monomials with $c=d=0$ and $\cE_{\cM_2}$ retains monomials with $c=0, d=b$; their composition in either order retains exactly $b=c=d=0$, which is $\cE_{\C[B_1]}$.
+
+(c) For every $j \in \Z_N$, the shift $k \mapsto (j+k)\bmod N$ is a bijection on $\Z_N$ (Lean~4: \texttt{zn\_cnot\_\allowbreak bijection\_all\_N}), so $\mathrm{CNOT}_N\ket{+_N, +_N} = \ket{+_N, +_N}$. Since $\ket{\psi_E}$ is a product state, $S(\ket{\psi_E},\cM_1) = S(\ketbra{+_N}{+_N}) = 0$, and by $\mathrm{CNOT}_N$-invariance $S(\ket{\psi_E},\cM_2) = S(\mathrm{CNOT}_N^\dagger\ket{\psi_E},\cM_1) = 0$. On $\cM_1\cap\cM_2 = \C[Z_1]$, the probabilities of $Z_1 = \omega^j$ are $1/N$, giving $S(\ket{\psi_E},\C[Z_1]) = \ln N$. On $\cM_1\vee\cM_2 = M_N(1)\otimes\C[X_2]$, $\ket{+_N}_2$ is a sharp eigenstate of $X_2$ with eigenvalue $+1$ while site~$1$ is pure, giving $S(\ket{\psi_E},\cM_1\vee\cM_2) = 0$ (Lean~4: \texttt{zn\_negative\_\allowbreak cmi\_\allowbreak electric\_vacuum}; verified symbolically for $N=2,3,4$ in \texttt{src/exact\_verify.py}).
+\end{proof}
+
+\begin{remark}[Algebraic Obstruction to SSA: Center Emergence]
+Theorem~\ref{thm:neg-cmi} identifies the exact algebraic obstruction: although $\cE_{\cM_1}$ and $\cE_{\cM_2}$ commute, $\cM_1$ and $\cM_2$ are \emph{not} generated by mutually commuting algebras over their intersection; equivalently, a nontrivial center $Z(\cM_1\cap\cM_2) = \C[B_1]$ \emph{emerges} in the intersection even though $Z(\cM_1) = Z(\cM_2) = \C\1$. This explains rigorously why Version~1's informal heuristic (``SSA is empirical'') holds for arbitrary subalgebra nets, while Theorem~\ref{thm:zn-commuting} restores unconditional SSA for any consistent single-center CHR net.
+\end{remark}
+
+\subsection{Universal Center-Choice Monotonicity, Sharp \texorpdfstring{$2\ln N$}{2 ln N} Ceiling, and Markov Collapse}
+
+\begin{theorem}[Universal Center-Choice Sandwich, Sharp $2\ln N$ Ceiling, and Center-Induced Markov Collapse]
+\label{thm:center-sandwich}
+On the open $L$-plaquette $\Z_N$ lattice gauge ladder ($L \ge 3$, $N \ge 2$) with tripartition $A=[0..a-1]$, $B=[a..b]$, $C=[b+1..L-1]$ ($1\le a\le b\le L-2$):
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Exact shift identity and universal sandwich:} For \emph{every} state $\rho$ on $\cH_{\mathrm{phys}}$,
+  \begin{equation}
+    I^{(T)}(A:C\mid B) - I^{(E)}(A:C\mid B) \;=\; I(X_L : C \mid B) + \bigl[S(X_R \mid X_L B) - S(X_R \mid AB)\bigr],
+    \label{eq:center-shift-id}
+  \end{equation}
+  and consequently (with the identical bound for the dual magnetic center $M$),
+  \begin{align}
+    0 \;\le\; I^{(E,M)}(A:C\mid B) &\;\le\; I^{(T)}(A:C\mid B), \nonumber\\
+    0 \;\le\; I^{(T)}(A:C\mid B) - I^{(E,M)}(A:C\mid B) &\;\le\; 2\ln N.
+    \label{eq:center-sandwich}
+  \end{align}
+  In particular, every tensor-product Markov state ($I^{(T)}=0$) is automatically Markovian in both electric and magnetic centers ($I^{(E)} = I^{(M)} = 0$).
+  \item \emph{Strict center-induced Markov collapse (converse fails):} On the magnetic cat state $\ket{\mathrm{GHZ}_Z} = N^{-1/2}\sum_{k=0}^{N-1}\ket{k,\dots,k}_Z$,
+  \[
+    I^{(T)}(A:C\mid B) = I^{(M)}(A:C\mid B) = \ln N \;>\; 0, \qquad I^{(E)}(A:C\mid B) = 0.
+  \]
+  Dually, on the electric cat / global-flux-constrained state $\ket{\mathrm{GHZ}_X} = N^{-1/2}\sum_{k=0}^{N-1}\ket{k,\dots,k}_X = N^{-(L-1)/2}\sum_{\sum_p m_p \equiv 0}\ket{m_0,\dots,m_{L-1}}_Z$,
+  \[
+    I^{(T)}(A:C\mid B) = I^{(E)}(A:C\mid B) = \ln N \;>\; 0, \qquad I^{(M)}(A:C\mid B) = 0.
+  \]
+  \item \emph{Exact saturation of the $2\ln N$ ceiling (for $L \ge 5$, $|A|,|C|\ge 2$):} Taking $L=5$, $A=\{0,1\}$, $B=\{2\}$, $C=\{3,4\}$ ($A_\partial = \{1\}$, $C_\partial = \{3\}$):
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item On the pure double-Bell state $\ket{\Psi_{\mathrm{2Bell}}} = \ket{\Phi^+_N}_{0,3}\otimes\ket{\Phi^+_N}_{1,4}\otimes\ket{0}_2$, $I^{(T)} = 4\ln N$ while $I^{(E)} = I^{(M)} = 2\ln N$, saturating $I^{(T)} - I^{(E,M)} = 2\ln N$.
+    \item On the $Z$-classical correlated state $\rho_{\mathrm{cl},Z} = N^{-2}\sum_{x,y\in\Z_N}\ketbra{x,y,0,x,y}{x,y,0,x,y}_Z$, $I^{(T)} = I^{(E)} = 2\ln N$ while $I^{(M)} = 0$---a \emph{total $2\ln N$ collapse to exact algebraic Markovianity} (and dually $I^{(T)}=I^{(M)}=2\ln N, I^{(E)}=0$ on $\rho_{\mathrm{cl},X}$).
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Using~\eqref{eq:E-as-pinched} and adding/subtracting $S(X_L B)$ gives the exact identity
+\begin{align*}
+  I^{(T)} - I^{(E)}
+  &= \bigl[S(X_L B X_R) - S(B)\bigr] - \bigl[S(AB X_R) - S(AB)\bigr] - \bigl[S(X_L BC) - S(BC)\bigr] \\
+  &= \underbrace{\bigl[(S(X_L B)-S(B)) - (S(X_L BC)-S(BC))\bigr]}_{I(X_L : C \mid B)} \\
+  &\quad + \underbrace{\bigl[(S(X_L B X_R) - S(X_L B)) - (S(AB X_R) - S(AB))\bigr]}_{S(X_R \mid X_L B) - S(X_R \mid AB)}
+\end{align*}
+(Lean~4: \texttt{zn\_center\_cmi\_shift\_identity}). By standard quantum SSA, $I(X_L : C \mid B) \ge 0$. Since $X_L$ is obtained from $A$ by the local CPTP channel $\mathcal{D}_{X,a-1}\circ\Tr_{A_{\mathrm{in}}}$, data processing of quantum conditional entropy yields $S(X_R \mid X_L B) \ge S(X_R \mid AB)$. Thus $I^{(T)} - I^{(E)} \ge 0$. Moreover, because $X_L$ and $X_R$ are classical $\Z_N$ registers ($N$ outcomes), their conditional entropies given any quantum system lie in $[0, \ln N]$: $0 \le S(X_L \mid BC) \le S(X_L \mid B) \le \ln N$ and $0 \le S(X_R \mid AB) \le S(X_R \mid X_L B) \le \ln N$. Hence each bracket lies in $[0, \ln N]$, yielding~\eqref{eq:center-sandwich} (Lean~4: \texttt{zn\_center\_cmi\_monotonicity\_and\_ceiling}, \texttt{zn\_markov\_center\_invariance}).
+
+(b)--(c) On $\ket{\mathrm{GHZ}_Z}$, tracing any proper nonempty subset gives a classical rank-$N$ mixture with entropy $\ln N$, so $S^{(T)}(AB)=S^{(T)}(BC)=S^{(T)}(B)=\ln N, S^{(T)}(ABC)=0$, hence $I^{(T)}=\ln N$; $Z$-pinching leaves $\ket{\mathrm{GHZ}_Z}$ unchanged on proper subsets, giving $I^{(M)}=\ln N$. Under $X$-pinching on $a-1$ and $b+1$, $X_{a-1}$ and $X_{b+1}$ are independently uniform on $\Z_N$ in the reduced state on $A_\partial B C_\partial$ (tracing out $A_{\mathrm{in}} C_{\mathrm{in}}$ or even when $|A|=|C|=1$, since $X_{a-1} X_{b+1}$ fixes the phase of $\ket{\mathrm{GHZ}_Z}$ on $B$ without constraining $(x_L, x_R)$ marginally), giving $S(X_L B X_R) = 2\ln N$ while $S(AB X_R) = S(X_L BC) = \ln N$, so $I^{(E)} = \ln N + \ln N - 2\ln N - 0 = 0$. The witnesses in~(c) follow by identical direct computation (Lean~4: \texttt{zn\_ghz\_center\_collapse}, \texttt{zn\_ceiling\_2lnN\_saturation}; verified symbolically in \texttt{src/exact\_verify.py} Suite~3).
+\end{proof}
+
+\begin{proposition}[Petz Recovery Separation Between Trivial and Electric Centers]
+\label{prop:petz}
+For $L=3$ ($A=\{0\}, B=\{1\}, C=\{2\}$) and $\ket{\mathrm{GHZ}_Z} = \frac{1}{\sqrt{2}}(\ket{000}+\ket{111})$, the standard trivial-center Petz recovery map $\cR_{B\to BC}^{(T)}(\sigma) = \rho_{BC}^{1/2}(\rho_B^{-1/2}\sigma\rho_B^{-1/2}\otimes\1_C)\rho_{BC}^{1/2}$~\cite{Petz1988,HaydenJozsaPetzWinter2004} maps $\rho_{AB}$ to the classical mixture $\frac{1}{2}(\ketbra{000}{000}+\ketbra{111}{111})$, attaining exact squared fidelity $\bra{\mathrm{GHZ}_Z}\cR_{B\to BC}^{(T)}(\rho_{AB})\ket{\mathrm{GHZ}_Z} = \frac{1}{2} < 1$ (reflecting $I^{(T)} = \ln 2 > 0$). By contrast, in the Stinespring dilation $\tilde{\rho}$ of the electric-center net~\eqref{eq:stinespring-ssa}, $I(\widetilde{A}:\widetilde{C}\mid\widetilde{B})_{\tilde{\rho}} = I^{(E)}(A:C\mid B) = 0$, so the dilated Petz recovery map $\cR_{\widetilde{B}\to\widetilde{B}\widetilde{C}}$ recovers $\tilde{\rho}$ with exact unit fidelity~$1$.
+\end{proposition}
+
+\begin{proof}
+Direct evaluation of $\rho_{AB} = \rho_{BC} = \frac{1}{2}(\ketbra{00}{00}+\ketbra{11}{11})$ and $\rho_B = \frac{1}{2}\1_2$ yields $\cR_{B\to BC}^{(T)}(\rho_{AB}) = \frac{1}{2}(\ketbra{000}{000}+\ketbra{111}{111})$, whose overlap with $\ket{\mathrm{GHZ}_Z}$ is $\frac{1}{2}$ (verified symbolically in \texttt{src/exact\_\allowbreak verify.py}, Suite~6). Exact recovery in the electric-center dilation follows from Theorem~\ref{thm:center-sandwich}(b) and the Hayden--Jozsa--Petz--Winter theorem~\cite{HaydenJozsaPetzWinter2004}.
+\end{proof}
+
+%% ============================================================================
+\section{Kogut--Susskind Dynamics vs.\ Truncated \texorpdfstring{$SU(2)_2$}{SU(2)2} Fibonacci Fusion Ladders}
+\label{sec:ks-fib}
+
+\subsection{Exact Kramers--Wannier Duality and Center Suppression on the \texorpdfstring{$\Z_2$}{Z2} Kogut--Susskind Ladder}
+
+On the open $L$-plaquette $\Z_2$ ladder ($E=3L+1$ links, $V=2L+2$ vertices), the exact Kogut--Susskind Hamiltonian~\cite{KogutSusskind1975} is
+\begin{equation}
+  H_{\mathrm{KS}}^{(L)}(g) \;=\; \frac{g^2}{2}\sum_{e \in E} \frac{\1 - X_e}{2} \;-\; \frac{1}{g^2}\sum_{p=0}^{L-1} B_p,
+  \label{eq:ks-ham}
+\end{equation}
+where each electric link excitation costs $g^2/2$ and each plaquette $B_p = \prod_{e\in\partial p} Z_e$ carries magnetic coupling $-1/g^2$.
+
+\begin{theorem}[Exact Kramers--Wannier Duality and Uniform Perimeter Spectral Gap]
+\label{thm:ks-duality}
+Restricted to the physical Gauss-invariant subspace $\cH_{\mathrm{phys}} \cong (\C^2)^{\otimes L}$ ($G_v = +1$ at all $2L+2$ vertices), $H_{\mathrm{KS}}^{(L)}(g)$ is unitarily equivalent to the $L$-qubit open transverse-field Ising ladder
+\begin{align}
+  H_{\mathrm{dual}}^{(L)}(g) &= \frac{g^2}{4}(3L+1)\1
+  - \frac{g^2}{4}\!\left(3\sigma_0^x + 3\sigma_{L-1}^x + 2\sum_{p=1}^{L-2}\sigma_p^x + \sum_{p=0}^{L-2}\sigma_p^x\sigma_{p+1}^x\right) \nonumber\\
+  &\quad - \frac{1}{g^2}\sum_{p=0}^{L-1}\sigma_p^z.
+  \label{eq:ks-dual}
+\end{align}
+For every $L \ge 2$, every single-plaquette excitation flips exactly $4$ links (boundary plaquettes: $3$ outer links $+ 1$ shared rung; interior plaquettes: $2$ horizontal links $+ 2$ shared rungs), giving an $L$-independent uniform strong-coupling gap and weak-coupling gap:
+\begin{equation}
+  \Delta_{\mathrm{KS}}^{(L)}(g) = 2g^2 + O(g^{-2}) \quad (g \to \infty), \qquad
+  \Delta_{\mathrm{KS}}^{(L)}(g) = \frac{2}{g^2} + O(g^2) \quad (g \to 0).
+  \label{eq:ks-gaps}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+In the plaquette eigenbasis ($B_p = \sigma_p^z$), each horizontal link and each end rung ($r_0, r_L$) touches a single plaquette ($3$ links on $p=0$ and $p=L-1$, $2$ links on each interior plaquette $1\le p\le L-2$), while each interior rung $r_{p+1}$ borders plaquettes $p$ and $p+1$, so $X_{r_{p+1}} = \sigma_p^x \sigma_{p+1}^x$. Substituting into~\eqref{eq:ks-ham} gives~\eqref{eq:ks-dual} (verified directly from the $2^7=128$-dimensional full link space at $L=2$ in \texttt{src/exact\_verify.py} Suite~4). At $g\to\infty$, the unique ground state is $\ket{+}^{\otimes L}$ (energy $0$), and flipping any single $\sigma_p^x$ excites $3+1=4$ links (boundary) or $2+2=4$ links (interior) (Lean~4: \texttt{zn\_ks\_uniform\_plaquette\_perimeter}), costing $4\cdot (g^2/2) = 2g^2$. At $g\to 0$, the ground state is $\ket{0}^{\otimes L}$ and flipping any single $\sigma_p^z$ costs $2/g^2$.
+\end{proof}
+
+Figure~\ref{fig:center-ks}(a) displays the exact ground-state algebraic CMI of $H_{\mathrm{KS}}^{(4)}(g)$ across $g \in [0.45, 2.0]$ for $A=\{0\}, B=\{1,2\}, C=\{3\}$. In complete agreement with Theorem~\ref{thm:center-sandwich}, $0 \le I^{(E)}, I^{(M)} \le I^{(T)}$ throughout the entire coupling sweep; near the crossover $g = 1.0$ ($\Delta_{\mathrm{KS}} = 2.2999$), $I^{(T)} = 1.718\times 10^{-5}$ whereas $I^{(E)} = 2.080\times 10^{-7}$ and $I^{(M)} = 1.441\times 10^{-7}$---over $80\times$ suppression by either gauge center. Figure~\ref{fig:center-ks}(b) summarizes the exact discrete witnesses of Theorems~\ref{thm:neg-cmi} and~\ref{thm:center-sandwich}.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig2_center_choice_ks.pdf}
+  \caption{(a)~Exact ground-state algebraic CMI of the $L=4$ $\Z_2$ Kogut--Susskind ladder comparing Trivial ($T$), Electric ($E$), and Magnetic ($M$) centers across coupling $g$. (b)~Exact quantized CMI witnesses (in units of $\ln 2$) from Theorems~\ref{thm:neg-cmi} and~\ref{thm:center-sandwich}.}
+  \label{fig:center-ks}
+\end{figure}
+
+\subsection{Universal Fibonacci--Cassini Laws on the Truncated \texorpdfstring{$SU(2)_2$}{SU(2)2} Fusion Ladder \texorpdfstring{$\Gamma_L$}{GammaL}}
+
+To contrast Version~1's unconstrained 3-bit basis with a genuinely constrained, non-rectangular gauge-fusion Hilbert space of arbitrary length $L \ge 2$, consider the truncated $SU(2)_2$ spin-fusion chain (equivalently, the Fibonacci/Rydberg-constrained plaquette ladder): each cell $p \in \{0,\dots,L-1\}$ carries a local spin label $c_p \in \{0, 1\}$ subject to the local non-Abelian fusion constraint $c_p c_{p+1} = 0$ ($0 \le p \le L-2$, forbidding adjacent $j=1$ excitations). The physical configuration space
+\begin{equation}
+  \cF_L \;\coloneqq\; \bigl\{(c_0,\dots,c_{L-1}) \in \{0,1\}^L : c_p c_{p+1} = 0\;\forall\, 0\le p\le L-2\bigr\}
+  \label{eq:fib-space}
+\end{equation}
+has exact dimension $D_L = |\cF_L| = F_{L+2}$ ($F_0=0, F_1=1, F_{n+2}=F_{n+1}+F_n$). Strikingly, at $L=4$ we have $D_4 = F_6 = 8$---matching the exact Hilbert-space dimension of Version~1! Its canonical Hamming-1 graph is the \emph{Fibonacci cube} $\Gamma_L$~\cite{Hsu1993}, which is connected with zero tie-breaking ambiguity; its combinatorial Laplacian $L(\Gamma_L)$ has the unique Perron--Frobenius uniform ground state $\ket{u_L} = F_{L+2}^{-1/2}\sum_{c\in\cF_L}\ket{c}$.
+
+\begin{theorem}[Universal Fibonacci--Cassini Purity, $4\times 4$ Buffer Determinant, and Non-Markovian Decay]
+\label{thm:fib-ladder}
+For the truncated $SU(2)_2$ fusion ladder $\cF_L$ ($\dim = F_{L+2}$) in the uniform Laplacian ground state $\ket{u_L}$ (embedded in the ambient tensor space $(\C^2)^{\otimes L}$, trivial center):
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Exact universal non-rectangularity deficit:} Across every spatial cut $k \in \{1,\dots,L-1\}$ splitting $[0..k-1]$ from $[k..L-1]$, the row and column key counts are $d_R(k) = F_{k+2}$ and $d_C(k) = F_{L-k+2}$, violating rectangularity by the exact strictly positive deficit
+  \begin{equation}
+    d_R(k)\, d_C(k) - D_L \;=\; F_{k+2}\, F_{L-k+2} - F_{L+2} \;=\; F_k\, F_{L-k} \;>\; 0.
+    \label{eq:fib-deficit}
+  \end{equation}
+  \item \emph{Universal rank-2 Fibonacci--Cassini cut purity law:} For every $L \ge 2$ and $1 \le k \le L-1$, the reduced state $\rho_{[0..k-1]}(\ket{u_L})$ has exact rank~$2$ with exact Schmidt determinant and R\'enyi-2 purity
+  \begin{equation}
+    w_+(L,k)\,w_-(L,k) = \frac{F_{k+1} F_k F_{L-k+1} F_{L-k}}{F_{L+2}^2} > 0, \qquad
+    P_2(L,k) = 1 - \frac{2 F_{k+1} F_k F_{L-k+1} F_{L-k}}{F_{L+2}^2} < 1,
+    \label{eq:fib-cut-purity}
+  \end{equation}
+  satisfying exact reflection symmetry $P_2(L,k) = P_2(L,L-k)$. In the thermodynamic bulk limit ($k, L-k \to \infty$), $w_+ w_- \to \frac{1}{5\phi^2} = \frac{3-\sqrt{5}}{10}$ and $P_2(L,k) \to P_\infty \coloneqq \frac{2+\sqrt{5}}{5} \approx 0.847214 < 1$ (root of $25 P^2 - 20 P - 1 = 0$), establishing a strictly positive area-law bulk entanglement entropy $S_\infty \approx 0.2877\;\mathrm{nats} > 0$ even in the $t_{\mathrm{mix}}\to\infty$ uniform limit.
+  \item \emph{Exact $4\times 4$ interior-buffer Gram matrix and rank transition:} For the tripartition $A=\{0\}$, $B=[1..w]$, $C=\{w+1\}$ ($L = w+2$, buffer width $w \ge 2$), the reduced state $\rho_B(\ket{u_L})$ is isospectral to the exact $4\times 4$ compressed Gram matrix
+  \begin{equation}
+    G_B(w) = \frac{1}{F_{w+4}}
+    \begin{pmatrix}
+      F_{w+2} & F_{w+1} & F_{w+1} & F_w \\
+      F_{w+1} & F_{w+1} & F_w     & F_w \\
+      F_{w+1} & F_w     & F_{w+1} & F_w \\
+      F_w     & F_w     & F_w     & F_w
+    \end{pmatrix},
+    \label{eq:fib-GB}
+  \end{equation}
+  satisfying for \emph{all} $w \ge 2$:
+  \begin{align}
+    \Tr G_B(w) &= 1, &
+    P_2(B;w) &= \frac{F_{w+2}^2 + 6 F_{w+1}^2 + 9 F_w^2}{F_{w+4}^2}, \nonumber\\
+    \lambda_{\mathrm{anti}}(w) &= \frac{F_{w-1}}{F_{w+4}}, &
+    \det G_B(w) &= \frac{F_w F_{w-1}^2 F_{w-2}}{F_{w+4}^4},
+    \label{eq:fib-GB-laws}
+  \end{align}
+  where $\lambda_{\mathrm{anti}}(w)$ corresponds to the exact antisymmetric eigenvector $(0,1,-1,0)^T$. Consequently, $\rank(\rho_B)$ undergoes an exact progression $(2, 3, 4, 4, \dots)$ for $w = 1, 2, 3, 4, \dots$ (at $w=1$: $P_2(B;1) = 19/25$, $\det=0$, $\rank=2$; at $w=2, L=4$: $P_2(B;2)=21/32$, $\det=0$, $\rank=3$; for all $w\ge 3$: $\det > 0$, full rank~$4$), and the uniform-state CMI $I(A:C\mid B) = 2 S(\rho_{[0..w]}) - S(\rho_B)$ is strictly positive for every finite $w$, decaying exponentially as $\Theta(\phi^{-4w})$ with correlation length $\xi_{\mathrm{CMI}} = (4\ln\phi)^{-1}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Grouping $\cF_L$ by the boundary bit $c_{k-1} \in \{0,1\}$ gives $F_{k+1}$ left prefixes ending in $0$ (compatible with all $F_{L-k+2}$ right suffixes) and $F_k$ left prefixes ending in $1$ (compatible only with the $F_{L-k+1}$ right suffixes starting in $0$). Using the generalized Fibonacci addition identity $F_{m+n+1} = F_{m+1}F_{n+1} + F_m F_n$ (Lean~4: \texttt{fib\_add\_identity}) with $m=k, n=L-k+1$ gives $F_{L+2} = F_{k+1}F_{L-k+2} + F_k F_{L-k+1}$, whence $F_{k+2}F_{L-k+2} - F_{L+2} = F_k(F_{L-k+2}-F_{L-k+1}) = F_k F_{L-k} > 0$ (Lean~4: \texttt{fib\_nonrectangular\_deficit\_exact}, \texttt{fib\_nonrectangular\_deficit\_pos}).
+
+(b) In the bipartite incidence matrix $M$ of $\ket{u_L}$, all $F_{k+1}$ rows ending in $0$ are identical and all $F_k$ rows ending in $1$ are identical, so $M M^\dagger / F_{L+2}$ is isospectral to the $2\times 2$ compressed matrix
+\[
+  G_{\mathrm{comp}}(L,k) = \frac{1}{F_{L+2}}
+  \begin{pmatrix}
+    F_{k+1} F_{L-k+2} & \sqrt{F_{k+1} F_k}\, F_{L-k+1} \\
+    \sqrt{F_{k+1} F_k}\, F_{L-k+1} & F_k F_{L-k+1}
+  \end{pmatrix}.
+\]
+Its trace is $\frac{F_{k+1}F_{L-k+2}+F_k F_{L-k+1}}{F_{L+2}} = 1$, and its determinant is
+\[
+  \det G_{\mathrm{comp}}(L,k) = \frac{F_{k+1}F_k F_{L-k+1}(F_{L-k+2} - F_{L-k+1})}{F_{L+2}^2} = \frac{F_{k+1} F_k F_{L-k+1} F_{L-k}}{F_{L+2}^2} > 0
+\]
+(Lean~4: \texttt{fib\_cut\_det\_exact}, \texttt{fib\_cut\_det\_pos\_and\_purity\_lt\_one}). Since $w_+ + w_- = 1$, $P_2 = w_+^2 + w_-^2 = 1 - 2 w_+ w_-$, proving~\eqref{eq:fib-cut-purity}. Using $F_n \sim \phi^n/\sqrt{5}$, $w_+ w_- \to \frac{\phi^{2L+2}/25}{\phi^{2L+4}/5} = \frac{1}{5\phi^2} = \frac{3-\sqrt{5}}{10}$, giving $P_\infty = 1 - \frac{3-\sqrt{5}}{5} = \frac{2+\sqrt{5}}{5}$ (minimal polynomial verified in Lean~4: \texttt{fib\_benchmark\_L4\_and\_bulk\_poly}).
+
+(c) For $B = [1..w]$ ($w \ge 2$), the exterior $AC$ has $4$ configurations $(c_0, c_{w+1}) \in \{0,1\}^2$, so $\rho_B = M M^\dagger / F_{w+4}$ is isospectral to $G_B(w) = M^\dagger M / F_{w+4}$. Entry $((u,v),(u',v'))$ counts valid length-$w$ strings compatible with both $(u,v)$ and $(u',v')$, i.e., with $(\max(u,u'), \max(v,v'))$: free at both ends gives $F_{w+2}$, constrained at one end gives $F_{w+1}$, constrained at both ends ($w\ge 2$) gives $F_w$, yielding~\eqref{eq:fib-GB}. Then $\Tr G_B(w) = (F_{w+2}+2F_{w+1}+F_w)/F_{w+4} = 1$ (Lean~4: \texttt{fib\_interval\_trace\_exact}), Frobenius norm squared gives $P_2(B;w)$ (Lean~4: \texttt{fib\_interval\_purity\_exact}), and direct multiplication gives $G_B(w)(0,1,-1,0)^T = \frac{F_{w+1}-F_w}{F_{w+4}}(0,1,-1,0)^T = \frac{F_{w-1}}{F_{w+4}}(0,1,-1,0)^T$ (Lean~4: \texttt{fib\_interval\_anti\_eigenvalue}). Subtracting row~$4$ and column~$4$ from rows/columns $1..3$ of $F_{w+4}G_B(w)$ leaves the Schur block
+\[
+  \det\bigl(F_{w+4} G_B(w)\bigr) = F_w \det\begin{pmatrix}
+    F_{w+1} & F_{w-1} & F_{w-1} \\
+    F_{w-1} & F_{w-1} & 0 \\
+    F_{w-1} & 0 & F_{w-1}
+  \end{pmatrix}
+  = F_w F_{w-1}^2 (F_{w+1} - 2 F_{w-1}) = F_w F_{w-1}^2 F_{w-2},
+\]
+since $F_{w+1} - 2 F_{w-1} = (F_w + F_{w-1}) - 2F_{w-1} = F_w - F_{w-1} = F_{w-2}$ (Lean~4: \texttt{fib\_interval\_det\_exact}, \texttt{fib\_interval\_rank\_transition}). Because $F_0 = 0$, $\det G_B(2) = 0$ (rank~$3$), whereas for every $w \ge 3$ all factors are positive (full rank~$4$). Finally, since $\ket{u_L}$ is pure, $S(AB) = S(C)$, $S(BC) = S(A)$, $S(B) = S(AC)$, and $S(ABC) = 0$, so $I(A:C\mid B) = S(A) + S(C) - S(AC) = D(\rho_{AC}\,\|\,\rho_A\otimes\rho_C)$ where $\rho_{AC} = G_B(w)$. By Binet's formula $F_n = (\phi^n - (-\phi)^{-n})/\sqrt{5}$, the ratios $F_{w+2}/F_{w+4} = \phi^{-2} + O(\phi^{-2w})$, $F_{w+1}/F_{w+4} = \phi^{-3} + O(\phi^{-2w})$, and $F_w/F_{w+4} = \phi^{-4} + O(\phi^{-2w})$ show that $G_B(w) = G_1^\infty \otimes G_1^\infty + O(\phi^{-2w})$ where $G_1^\infty = \begin{psmallmatrix}\phi^{-1} & \phi^{-2} \\ \phi^{-2} & \phi^{-2}\end{psmallmatrix}$ ($\Tr G_1^\infty = \phi^{-1}+\phi^{-2} = 1$, matching $\rho_A^\infty = \rho_C^\infty$). Since relative entropy $D(\rho_{AC}\,\|\,\rho_A\otimes\rho_C)$ is strictly quadratic in the $O(\phi^{-2w})$ deviation $\rho_{AC} - \rho_A\otimes\rho_C$ around the full-rank limit $G_1^\infty \otimes G_1^\infty$, the uniform-state CMI decays exponentially as $I(A:C\mid B) = \Theta(\phi^{-4w})$ with alternating Cassini parity, as confirmed across $w=1..9$ in Figure~\ref{fig:fib-fusion}(b).
+\end{proof}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig3_fibonacci_fusion.pdf}
+  \caption{Universal truncated $SU(2)_2$ Fibonacci fusion ladder $\Gamma_L$ at the uniform Laplacian ground state $\ket{u_L}$ (Theorem~\ref{thm:fib-ladder}). (a)~Exact single-cut R\'enyi-2 purity $P_2(L,k)$ converging to the golden-ratio bulk plateau $P_\infty = (2+\sqrt{5})/5 < 1$. (b)~Exponential non-Markovian decay of uniform-state CMI $I(A:C\mid B) = \Theta(\phi^{-4w})$ with buffer width $w = |B|$.}
+  \label{fig:fib-fusion}
+\end{figure}
+
+%% ============================================================================
+\section{Formal Verification, Exact Reproducibility, and Scope}
+\label{sec:verification}
+
+\subsection{Standalone Lean~4.36.0 Formalization and Zero-Float Exact Python Suite}
+
+All algebraic, combinatorial, and perturbation-theoretic foundations of this paper are formally machine-checked in standalone zero-Mathlib Lean~4.36.0 (\texttt{lean/AlgebraicGaugeCMI.lean} and \texttt{lean/AuditAxioms.lean}) under strict \texttt{-DwarningAsError=true} compilation, with \textbf{45 audited headline theorems}, \textbf{0 \texttt{sorry}}, \textbf{0 warnings}, \textbf{0 \texttt{native\_decide}}, and axiom footprints strictly contained in \texttt{[propext, Classical.choice, Quot.sound]} (7 theorems depend on zero axioms). Complementing the Lean kernel, \texttt{src/exact\_verify.py} runs 6 exact symbolic SymPy/\texttt{Fraction} verification suites (\texttt{pytest -W error}, 7/7 passing), guarded by \texttt{src/ast\_zero\_float\_audit.py} enforcing zero float literals, zero float casts, and zero floating-point library imports across \texttt{src/} and \texttt{tests/}. Table~\ref{tab:lean-xref} maps every paper theorem to its Lean~4 declarations and Python verification suite.
+
+\begin{table}[ht]
+\centering
+\caption{Cross-reference between Version~2 theorems, standalone Lean~4.36.0 declarations (45 audited theorems total), and zero-float exact SymPy suites.}
+\label{tab:lean-xref}
+\scriptsize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{8.4cm}l@{}}
+\toprule
+\textbf{Paper Result} & \textbf{Audited Lean~4.36.0 Declarations (\texttt{AlgebraicGaugeCMI.lean})} & \textbf{Python Suite} \\
+\midrule
+Thm.~\ref{thm:wedderburn} & \texttt{cauchy\_schwarz\_two}, \texttt{cauchy\_schwarz\_list}, \texttt{purity\_floor\_normalized}, \texttt{sum\_sq\_le\_sq\_sum} (4) & Suite~1 \\
+Thm.~\ref{thm:descriptor} & \texttt{rank\_one\_rectangular\_gram\_identity}, \texttt{sparse\_corner\_counterexample\_exact} (2) & Suite~1 \\
+Thm.~\ref{thm:v1-ssa-haar} & \texttt{v1\_desc\_injective\_all\_regions}, \texttt{v1\_sector\_dimensions\_and\_collapse}, \texttt{v1\_hamming\_shell\_multiplicities}, \texttt{v1\_hamming4\_iff\_q3}, \texttt{v1\_haar\_exact\_expectations}, \texttt{v1\_holevo\_ssa\_algebraic\_identity}, \texttt{v1\_holevo\_ssa\_nonneg} (7) & Suite~2 \\
+Thm.~\ref{thm:v1-pert} & \texttt{q3\_laplacian\_unique\_zero\_mode}, \texttt{v1\_walsh\_hadamard\_spectrum}, \texttt{v1\_perturbation\_f\_and\_energy}, \texttt{v1\_perturbation\_pr\_coeff}, \texttt{v1\_perturbation\_cmi\_coeffs} (5) & Suite~2 \\
+Thm.~\ref{thm:zn-commuting} & \texttt{zn\_ladder\_dof\_count}, \texttt{zn\_chr\_exact\_intersection}, \texttt{zn\_chr\_exact\_join}, \texttt{zn\_chr\_commuting\_square\_site} (4) & Suite~3 \\
+Thm.~\ref{thm:neg-cmi} & \texttt{zn\_cnot\_bijection\_all\_N}, \texttt{zn\_negative\_cmi\_electric\_vacuum} (2) & Suite~3 \\
+Thm.~\ref{thm:center-sandwich} \& Prop.~\ref{prop:petz} & \texttt{zn\_center\_cmi\_shift\_identity}, \texttt{zn\_center\_cmi\_\allowbreak monotonicity\_and\_ceiling}, \texttt{zn\_markov\_center\_invariance}, \texttt{zn\_ghz\_center\_collapse}, \texttt{zn\_ceiling\_2lnN\_saturation} (5) & Suites~3 \& 6 \\
+Thm.~\ref{thm:ks-duality} & \texttt{zn\_ks\_uniform\_plaquette\_perimeter} (1) & Suite~4 \\
+Thm.~\ref{thm:fib-ladder} & \texttt{fib\_add\_identity}, \texttt{fib\_cassini\_identity}, \texttt{fib\_cut\_dimension\_identity}, \texttt{fib\_nonrectangular\_deficit\_exact}, \texttt{fib\_nonrectangular\_deficit\_pos}, \texttt{fib\_cut\_gram\_trace\_exact}, \texttt{fib\_cut\_det\_exact}, \texttt{fib\_cut\_det\_pos\_and\_purity\_lt\_one}, \texttt{fib\_cut\_reflection\_symmetry}, \texttt{fib\_interval\_trace\_exact}, \texttt{fib\_interval\_purity\_exact}, \texttt{fib\_interval\_anti\_eigenvalue}, \texttt{fib\_interval\_det\_exact}, \texttt{fib\_interval\_rank\_transition}, \texttt{fib\_benchmark\_L4\_and\_bulk\_poly} (15) & Suite~5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Reproducibility and repository:} All Lean~4 sources, zero-float Python verification scripts, tests, figure-generation scripts, and the stamped PDF are archived under the MIT License at \url{https://github.com/lluiseriksson/algebraic-entropy-gauge-cmi-v2} (release tag \texttt{v1.0.0}, with green GitHub Actions CI). Complete local reproduction runs in under 20 seconds:
+{\footnotesize
+\begin{verbatim}
+cd lean
+lean -DwarningAsError=true -o AlgebraicGaugeCMI.olean AlgebraicGaugeCMI.lean
+LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean
+cd ..
+python3 src/ast_zero_float_audit.py && python3 src/exact_verify.py
+pytest -W error -v
+\end{verbatim}
+}
+
+\subsection{Scope, Limitations, and Open Problems}
+
+We maintain strict scope discipline separating our proved finite-dimensional theorems from continuum gauge field theory:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Finite-dimensional Type~I algebras only:} Every algebra in this work is finite-dimensional (Type~I). Continuum relativistic quantum field theories exhibit Type~III$_1$ local von Neumann algebras where von Neumann entropy is UV-divergent and conditional expectations do not exist without split regularization~\cite{Eriksson2026TypeIII}.
+  \item \textbf{Quasi-1D ladders vs.\ $(2+1)$D/$(3+1)$D dynamics:} The open $\Z_N$ plaquette ladder has no bulk deconfined topological phase (its dual is a 1D transverse-field Ising ladder with uniform perimeter gap $2g^2$). Studying center-choice CMI shifts across genuine $(2+1)$D deconfinement transitions~\cite{Eriksson2026Z2Petz,Eriksson2026WilsonCMI} and in full non-Abelian $SU(2)$ Kogut--Susskind ladders with Clebsch--Gordan multiplicity spaces (beyond the truncated $j \in \{0,1\}$ fusion constraint of $\cF_L$) remain concrete open problems.
+  \item \textbf{Approximate Petz recovery under center choices:} Theorem~\ref{thm:center-sandwich} shows $I^{(E)} \le I^{(T)}$ and Proposition~\ref{prop:petz} exhibits exact separation at $I^{(E)} = 0 < I^{(T)}$. Extending the Fawzi--Renner fidelity bound~\cite{FawziRenner2015} to quantify the exact trade-off between center-suppressed algebraic CMI $I^{(E)}$ and physical (trivial-center) recoverability in gapped 2D lattice gauge ground states is an attractive next step.
+\end{itemize}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

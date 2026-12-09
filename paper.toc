@@ -1,0 +1,17 @@
+\contentsline {section}{\numberline {1}Introduction, Audit of Version 1, and Overview of Results}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Transparent Audit of Version 1 (\texttt {ARR-2026-7R7V1N2Y1K877A8T})}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Summary of Main Theorems and Organization}{3}{subsection.1.2}%
+\contentsline {section}{\numberline {2}Wedderburn--CHR Subalgebras, Descriptor Factorizations, and Rectangularity}{3}{section.2}%
+\contentsline {section}{\numberline {3}Complete Analytical Resolution of Version~1's $L=4, \dim =8$ Benchmark}{6}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Explicit Descriptor Maps, Classical Collapse, Unconditional SSA, and Exact Haar Means}{6}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Exact Nondegenerate Perturbation Theory on $Q_3$ and Rational Asymptotics}{8}{subsection.3.2}%
+\contentsline {section}{\numberline {4}Arbitrary-$L$ $\mathbb {Z}_N$ Lattice Gauge Ladders: Center Choices, Exact SSA, and Negative-CMI Counterexamples}{9}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Exact Gauss-Law Reduction and Factorizing Single-Center Commuting Squares}{9}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Exact Gauge-Theoretic Negative Algebraic CMI Counterexample}{11}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Universal Center-Choice Monotonicity, Sharp $2\ln N$ Ceiling, and Markov Collapse}{11}{subsection.4.3}%
+\contentsline {section}{\numberline {5}Kogut--Susskind Dynamics vs.\ Truncated $SU(2)_2$ Fibonacci Fusion Ladders}{13}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Exact Kramers--Wannier Duality and Center Suppression on the $\mathbb {Z}_2$ Kogut--Susskind Ladder}{13}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Universal Fibonacci--Cassini Laws on the Truncated $SU(2)_2$ Fusion Ladder $\Gamma _L$}{14}{subsection.5.2}%
+\contentsline {section}{\numberline {6}Formal Verification, Exact Reproducibility, and Scope}{16}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Standalone Lean~4.36.0 Formalization and Zero-Float Exact Python Suite}{16}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Scope, Limitations, and Open Problems}{17}{subsection.6.2}%
