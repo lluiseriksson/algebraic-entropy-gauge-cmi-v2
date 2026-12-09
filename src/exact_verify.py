@@ -373,6 +373,18 @@ def verify_suite3_zn_center_theorems() -> dict:
     assert sp.simplify(c_ghz_x["E"] - sp.log(2)) == 0
     assert sp.simplify(c_ghz_x["M"]) == 0
 
+    # L=5 GHZ_Z sharp dichotomy: min(|A|,|C|)=1 -> I^E = 0; |A|,|C| >= 2 -> I^E = ln 2
+    ghz5_z = sp.zeros(32, 1)
+    ghz5_z[0, 0] = 1 / sp.sqrt(2)
+    ghz5_z[31, 0] = 1 / sp.sqrt(2)
+    rho_ghz5 = ghz5_z * ghz5_z.T
+    c_ghz5_12 = cmis(rho_ghz5, 5, 1, 2)  # A={0}, B={1,2}, C={3,4}: |A|=1, |C|=2
+    assert sp.simplify(c_ghz5_12["T"] - sp.log(2)) == 0
+    assert sp.simplify(c_ghz5_12["E"]) == 0
+    c_ghz5_22 = cmis(rho_ghz5, 5, 2, 2)  # A={0,1}, B={2}, C={3,4}: |A|=2, |C|=2
+    assert sp.simplify(c_ghz5_22["T"] - sp.log(2)) == 0
+    assert sp.simplify(c_ghz5_22["E"] - sp.log(2)) == 0
+
     # L=5 double-Bell witness (A={0,1}, B={2}, C={3,4}) -> I^T - I^E = 2 ln 2
     psi5 = sp.zeros(32, 1)
     for x in (0, 1):
@@ -534,6 +546,10 @@ def verify_suite5_fibonacci_fusion_ladder() -> dict:
             # Verify antisymmetric eigenvector (0, 1, -1, 0)^T
             v_anti = sp.Matrix([0, 1, -1, 0])
             assert G_B * v_anti == sp.Rational(fib(w - 1), D) * v_anti
+            # Verify exact Cassini top-left covariance entry of rho_AC - rho_A x rho_C:
+            # G_B[0,0] - (F_{w+3}/F_{w+4})^2 = (-1)^{w+3} / F_{w+4}^2
+            cov_00 = sp.simplify(G_B[0, 0] - sp.Rational(fib(w + 3), D) ** 2)
+            assert cov_00 == sp.Rational((-1) ** (w + 3), D * D)
             assert rk == (3 if w == 2 else 4)
         interval_records.append({"w": w, "L": L, "D": D, "rank": rk, "P2_B": str(P_B), "det_B": str(det_B)})
 

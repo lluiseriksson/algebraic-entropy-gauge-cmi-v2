@@ -14,27 +14,35 @@ In finite-dimensional lattice gauge theories, the Gauss-law constraint obstructs
 conditional mutual information (CMI) to be formulated algebraically via finite-dimensional ∗subalgebras MR ⊂ B(Hphys ) and their Casini–Huerta–Rosabal (CHR) center prescriptions. This
 paper provides a complete, self-contained Version 2 reconstruction and mathematical generalization
 of ARR-2026-7R7V1N2Y1K877A8T, resolving every proof gap, missing definition, and reproducibility
-omission of Version 1 while establishing exact scaling theorems across arbitrary lattice lengths L and
-gauge groups ZN (N ≥ 2) as well as truncated SU (2)2 spin-fusion ladders. Specifically, we prove:
-(i) the exact Wedderburn–CHR classical/distillable entropy
-P and Rényi-2 purity split together with
-an n-sector Cauchy–Schwarz purity floor P (ρ, MR ) ≥ ( α rα )−1 , plus a necessary and sufficient
+omission of Version 1 while establishing exact scaling theorems across arbitrary lattice lengths
+L and gauge groups ZN (N ≥ 2) as well as truncated SU (2)2 spin-fusion ladders. Specifically,
+we prove: (i) the exact Wedderburn–CHR classical/distillable entropyP
+and Rényi-2 purity split
+eff −1
+eff
+together with an n-sector Cauchy–Schwarz purity floor P (ρ, MR ) ≥ ( α rα
+)
+(rα
+= dα
+R for
 α
-rectangularity criterion (|Sα | = dα
-factorizations and a minimal sparseR dC ) for descriptor-induced
-√
-sector counterexample (D = 3, P = 7/9, Sdist = ln 3− 2 3 5 ln ϕ > 0) closing the proof gap in Version 1
-Lemma 2; (ii) a complete analytical resolution of Version 1’s L = 4, dim = 8 benchmark, including
-explicit closed-form (α, kR , kC ) maps, unconditional strong subadditivity (SSA) via an exact Holevodeficit decomposition, exact Dirichlet–Page Haar expectations (E[Iw=1 ] = 1/3, E[Iw=2 ] = 43/840,
+α
+mixed ρ and min(dR , dC ) for pure ρ), plus a necessary and sufficient rectangularity criterion
+α
+(|Sα | = dα
+R dC ) for descriptor-induced√factorizations and a minimal sparse-sector counterexample
+(D = 3, P = 7/9, Sdist = ln 3 − 2 3 5 ln ϕ > 0) closing the proof gap in Version 1 Lemma 2;
+(ii) a complete analytical resolution of Version 1’s L = 4, dim = 8 benchmark, including explicit
+closed-form (α, kR , kC ) maps, unconditional strong subadditivity (SSA) via an exact Holevodeficit decomposition, exact Dirichlet–Page Haar expectations (E[Iw=1 ] = 1/3, E[Iw=2 ] = 43/840,
 E[Isum ] = 323/840), and exact nondegenerate Rayleigh–Schrödinger asymptotics on the 3-cube
 −4
 −4
+9
 207
 405
-9
 405
-− 512t
 Q3 (E0 = 15
+− 512t
 + O(t−2 ), PR = 8 − 64t
 ), Iw=1 = 2048t
 ln t),
@@ -42,65 +50,56 @@ ln t),
 2 + O(t
 8
 −5
-729
-Iw=2 = 223 t4 + O(t )); (iii) exact Gauss-law reduction and factorizing single-center commuting
-squares (MAB ∩ MBC = MB , MAB ∨ MBC = MABC ) on arbitrary-L ZN plaquette ladders,
-a universal center-choice sandwich theorem 0 ≤ I (T ) − I (E,M ) ≤ 2 ln N with exact saturation
-witnesses (including electric/magnetic center-induced Markov collapse on |GHZZ,X ⟩, Petz recovery
-separation, and total 2 ln N collapse), and a gauge-theoretic negative algebraic CMI counterexample
-Ialg = − ln N < 0 on the 2-plaquette ZN electric vacuum even when trace-preserving conditional
-expectations commute; (iv) exact Kramers–Wannier duality and uniform strong-coupling gap
-∆KS = 2g 2 + O(g −2 ) for the Z2 Kogut–Susskind ladder; and (v) universal Fibonacci–Cassini laws
-for the truncated SU (2)2 fusion ladder ΓL (dim = FL+2 , matching F6 = 8 at L = 4) at its uniform
+Iw=2 = 2729
++
+O(t
+));
+(iii)
+exact
+Gauss-law
+reduction
+and
+factorizing
+single-center
+commuting
+23 t4
+squares (MAB ∩ MBC = MB , MAB ∨ MBC = MABC ) on arbitrary-L ZN plaquette ladders, a
+universal center-choice sandwich theorem 0 ≤ I (T ) − I (E,M ) ≤ 2 ln N with exact saturation witnesses
+(including the sharp GHZ dichotomy I (E) (|GHZZ ⟩) = 0 iff min(|A|, |C|) = 1 versus ln N when
+|A|, |C| ≥ 2, Petz recovery separation, and total 2 ln N collapse), and a gauge-theoretic negative
+algebraic CMI counterexample Ialg = − ln N < 0 on the 2-plaquette ZN electric vacuum even
+when trace-preserving conditional expectations commute; (iv) exact Kramers–Wannier duality
+and uniform strong-coupling gap ∆KS = 2g 2 + O(g −2 ) for the Z2 Kogut–Susskind ladder; and
+(v) universal Fibonacci–Cassini laws for the truncated SU (2)2 fusion ladder ΓL (dim = FL+2 ,
+matching F6 = 8 at L = 4) at its uniform Laplacian√ ground state |uL ⟩, proving exact rank-2
 2F
 F F
 FL−k
-Laplacian ground state |uL ⟩, proving exact rank-2 cut purity P2 (L, k) = 1 − k+1 kF L−k+1
-→
+cut purity P2 (L, k) = 1 − k+1 kF L−k+1
+→ 2+5 5 < 1, exact 4 × 4 interior-buffer Gram
 2
 L+2
-√
+
 2
 4
-2+ 5
-<
-1,
-exact
-4
-×
-4
-interior-buffer
-Gram
-determinant
-det
-G
-(w)
-=
-F
-F
-F
-/Fw+4
-(exact
-B
-w
-w−2
-w−1
-5
+determinant det GB (w) = Fw Fw−1
+Fw−2 /Fw+4
+(exact rank transition 2 → 3 → 4), and exponential
 −4w
-
-rank transition 2 → 3 → 4), and exponential non-Markovian CMI decay Θ(ϕ
-). All 45 headline
-algebraic and combinatorial theorems are formally verified in standalone zero-Mathlib Lean 4.36.0
-(-DwarningAsError=true, 0 sorry, 0 warnings, 0 native_decide, axioms strictly within [propext,
-Classical.choice, Quot.sound]), backed by an AST-audited zero-float SymPy/pytest suite in a
-public MIT repository with verified continuous integration.
+non-Markovian CMI decay Θ(ϕ
+). All 45 headline algebraic and combinatorial theorems are
+formally verified in standalone zero-Mathlib Lean 4.36.0 (-DwarningAsError=true, 0 sorry, 0
+warnings, 0 native_decide, axioms strictly within [propext, Classical.choice, Quot.sound]),
+backed by an AST-audited zero-float SymPy/pytest suite in a public MIT repository with verified
+continuous integration.
 
 Contents
 1 Introduction, Audit of Version 1, and Overview of Results
+1
 
 2
 
-1.1 Transparent Audit of Version 1 (ARR-2026-7R7V1N2Y1K877A8T) . . . . . . . . . . . . . .
+1.1 Transparent Audit of Version 1 (ARR-2026-7R7V1N2Y1K877A8T) . . . . . . . . . . . . . .
 
 3
 
@@ -109,9 +108,8 @@ Contents
 3
 
 Summary of Main Theorems and Organization . . . . . . . . . . . . . . . . . . . . . . .
-1
 
-2 Wedderburn–CHR Subalgebras, Descriptor Factorizations, and Rectangularity
+2 Wedderburn–CHR Subalgebras, Descriptor Factorizations, and Rectangularity
 
 3
 
@@ -149,7 +147,7 @@ Exact Gauge-Theoretic Negative Algebraic CMI Counterexample . . . . . . . . . . 
 
 Universal Center-Choice Monotonicity, Sharp 2 ln N Ceiling, and Markov Collapse . . .
 
-11
+12
 
 5 Kogut–Susskind Dynamics vs. Truncated SU (2)2 Fibonacci Fusion Ladders
 5.1
@@ -178,7 +176,7 @@ Standalone Lean 4.36.0 Formalization and Zero-Float Exact Python Suite . . . . .
 
 Scope, Limitations, and Open Problems . . . . . . . . . . . . . . . . . . . . . . . . . . .
 
-17
+18
 
 Introduction, Audit of Version 1, and Overview of Results
 
@@ -214,17 +212,7 @@ R
 L
 α
 α
-H
-⊗
-H
-,
-and
-when
-do
-non-rectangular gauge-fusion constraints generate strictly positive
-R
-C
-α
+α HR ⊗ HC , and when do non-rectangular gauge-fusion constraints generate strictly positive
 distillable entanglement and non-Markovian CMI even in a completely uniform Perron–Frobenius
 ground state?
 2. Algebraic strong subadditivity (SSA) and its failure: Under what exact lattice-algebraic
@@ -235,7 +223,6 @@ expectations commute?
 arbitrary-L ZN lattice gauge ladder, how are I (E) (A : C | B), I (M ) (A : C | B), and I (T ) (A : C | B)
 quantitatively ordered and bounded, and can a change of center make a genuinely non-Markovian
 state (I (T ) > 0) appear strictly Markovian (I (E) = 0)?
-
 2
 
 1.1
@@ -364,8 +351,9 @@ HE + tmix L(Q3 )
 Exact classical/distillable split, Rényi-2 purity law, and
 universal
 n-sector Cauchy–Schwarz floor P (ρ, MR ) ≥
-P
-( α rα )−1 .
+P eff −1
+( α rα
+) .
 α
 Unitarity iff injective + rectangular (|Sα | = dα
 R dC );
@@ -408,9 +396,9 @@ w=2
 128t3
 2048t2
 223 t4
-25 4
+24 4
 81
-ln( 2 81t ).
+ln( 2 81et ).
 224 t4
 
 Thm. 4.1
@@ -1009,26 +997,30 @@ ln 2
 
 Theorem 3.1 (Classical Collapse, Unconditional SSA via Holevo Deficit, Hamming Shells, and Exact
 Haar Expectations). For the canonical L = 4, dim = 8 basis (11) equipped with descriptor maps (12):
-(a) Injectivity, rectangularity, and 5/6 classical collapse: Every ΦR in Table 2 is injective and satisfies
+(a) Injectivity, rectangularity, and 5/6 classical collapse on pure states: Every ΦR in Table 2 is
+α
+8
+injective and satisfies |Sα | = dα
+R dC . For every pure state |ψ⟩ ∈ C , five of the six regions
 α
 α
+((2..3), (2), (1..3), (2..4), (1..4)) have min(dR , dC ) = 1, collapsing Salg (ψ) to the classical Shannon
 α
-|Sα | = dα
-R dC . Five of the six regions ((2..3), (2), (1..3), (2..4), (1..4)) have min(dR , dC ) = 1, collapsing Salg (ψ) to the classical Shannon entropy of the boundary cut bits; only R = (1..2) has a 2 × 2
+entropy of the boundary cut bits; only R = (1..2) has a 2 × 2 quantum block (dα
+R = dC = 2) carrying
 P
 (b2 )
-α
-quantum block (dα
-R = dC = 2) carrying Sdist (1..2) =
-b2 p(b2 )S(ρb1 ).
-(b) Unconditional strong subadditivity for every pure state |ψ⟩ ∈ C8 : Letting p(b1 , b2 , b3 ) = |ψb1 ,b2 ,b3 |2 ,
+Sdist (1..2) = b2 p(b2 )S(ρb1 ).
+(b) Unconditional strong subadditivity for every pure state |ψ⟩ ∈ C8 : Letting p(b1 , b2 , b3 ) = |ψb1 ,b2 ,b3 |2
+and denoting by Icl (b1 : b3 | B2 = b2 ) := H(b1 | B2 = b2 ) − H(b1 | B2 = b2 , b3 ) the fixed-outcome
+conditional mutual information inside sector B2 = b2 (whose p(b2 )-average equals Icl (b1 : b3 | B2 )),
 Iw=2 (ψ) = H(b1 ) + H(b3 ) − H(b1 , b3 ) = Icl (b1 : b3 ) ≥ 0,
-h
 i
+h
 X
 (b )
 Iw=1 (ψ) = Icl (b1 : b2 | b3 ) +
-p(b2 ) S(ρb12 ) − Icl (b1 : b3 | b2 ) ≥ 0.
+p(b2 ) S(ρb12 ) − Icl (b1 : b3 | B2 = b2 ) ≥ 0.
 |
 {z
 }
@@ -1051,8 +1043,8 @@ and 2 neighbors at dH = 8 (flips (b1 , b3 ) and (b1 , b2 , b3 )). Hence k ∈ {3
 k-regular graphs, whereas k ∈ {1, 2, 4, 6} exhibit ties that must be broken deterministically (canonical
 rule: lexicographic order on (b1 , b2 , b3 ) followed by symmetric union Aij = max(Ãij , Ãji )).
 8
-(d) Exact analytical Haar expectations: Over Haar-random
 pure states
+(d) Exact analytical Haar expectations: Over Haar-random
 P nk
 Pn |ψ⟩1 ∈ C , using the Dirichlet
 expectation E[HSh (Dir(n1 , . . . , nm ))] = HD − k D Hnk (Hn = j=1 j ) and Page’s exact 2 × 2
@@ -1083,46 +1075,65 @@ Lean 4: v1_desc_injective_all_regions, v1_sector_dimensions_and_collapse, v1_ham
 shell_multiplicities, and v1_hamming4_iff_q3). Notice that for (2..3) with fixed (b1 , b3 ), the
 exterior key kC is fixed by (b1 , b3 ) while b2 varies in kR , giving dR = 2, dC = 1; similarly (2) has fixed
 (b1 , b2 ) so µ2 = b1 ⊕ b2 is fixed (dR = 1) while b3 varies in kC (dC = 2).
-(b) Equation (15) is immediate from Table 2. For Iw=1 , substituting Table 2 yields
-X
-(b )
-Iw=1 (ψ) = H(b2 ) +
-p(b2 )S(ρb12 ) + H(b1 , b3 ) − H(b1 , b2 ) − H(b3 )
-b2
-
-
-
-= H(b1 | b3 ) − H(b1 | b2 , b3 )
-h
-X
-i
-(b )
-+
-p(b2 ) S(ρb12 ) − H(b1 | b2 ) − H(b1 | b2 , b3 ) ,
-b2
+(b) Equation (15) is immediate from Table 2. For Iw=1 , using the classical chain-rule identity H(b1 |
 
 7
 
-which is (16) (algebraic identity verified in Lean 4: v1_holevo_ssa_algebraic_identity). The first
-bracket is the nonnegative classical CMI Icl (b1 : b2 | b3 ) ≥ 0. Inside each b2 sector, the normalized
+B2 ) − H(b1 | B2 , b3 ) =
+
+P
+
+Iw=1 (ψ) = H(b2 ) +
+
+b2 p(b2 ) Icl (b1 : b3 | B2 = b2 ) together with Table 2 yields
+
+X
+
+(b )
+
+p(b2 )S(ρb12 ) + H(b1 , b3 ) − H(b1 , b2 ) − H(b3 )
+
+b2
+
+
+ hX
+i
+(b )
+= H(b1 | b3 ) − H(b1 | b2 , b3 ) +
+p(b2 )S(ρb12 ) − H(b1 | b2 ) − H(b1 | b2 , b3 )
+b2
+
+= Icl (b1 : b2 | b3 ) +
+
+X
+
+h
+i
+(b )
+p(b2 ) S(ρb12 ) − Icl (b1 : b3 | B2 = b2 ) ,
+
+b2 ∈{0,1}
+
+which is (16) (algebraic identity verified in Lean 4: v1_holevo_ssa_algebraic_identity). The first
+term is the nonnegative classical CMI Icl (b1 : b2 | b3 ) ≥ 0. Inside each fixed sector B2 = b2 with p(b2 ) > 0,
 P
 (b )
 (b )
-bipartite state |ψ (b2 ) ⟩ = p(b2 )−1/2 b1 ,b3 ψb1 ,b2 ,b3 |b1 ⟩|b3 ⟩ is pure, so S(ρb12 ) = S(ρb32 ). Conditioning
+the normalized bipartite state |ψ (b2 ) ⟩ = p(b2 )−1/2 b1 ,b3 ψb1 ,b2 ,b3 |b1 ⟩|b3 ⟩ is pure, so S(ρb12 ) = S(ρb32 ).
+(b )
+
+Conditioning |ψ (b2 ) ⟩ on b1 produces an ensemble {p(b1 | B2 = b2 ), |ϕb12 ⟩} of pure states on b3 with
 (b )
 
 (b )
 
-|ψ (b2 ) ⟩ on b1 produces an ensemble {p(b1 | b2 ), |ϕb12 ⟩} of pure states on b3 with average state ρb32 and
 (b )
 
-(b )
-
-Holevo quantity χ = S(ρb32 ) = S(ρb12 ). Measuring b3 in the computational basis yields accessible
-classical mutual information Icl (b1 : b3 | b2 ) = H(b1 | b2 ) − H(b1 | b2 , b3 ) ≤ χ by Holevo’s theorem,
+average state ρb32 and Holevo quantity χ(b2 ) = S(ρb32 ) = S(ρb12 ). Measuring b3 in the computational
+basis yields accessible classical mutual information Icl (b1 : b3 | B2 = b2 ) ≤ χ(b2 ) by Holevo’s theorem,
 (b2 )
 whence ∆Holevo
-(ψ) ≥ 0.
+(ψ) ≥ 0 for each individual sector b2 ∈ {0, 1}.
 (d) For a Haar-random pure state in CD , the squared-norm sector weights (p1 , . . . , pm ) with
 P sector
 dimensions (n1 , . . . , nm ) follow Dir(n1 , . . . , nm ), giving exact Shannon expectation HD − k nDk Hnk .
@@ -1137,14 +1148,14 @@ is independent of p(b2 ) and Haar-random on C2 ⊗ C2 , whose exact average enta
 1
 1
 1
+1
 533
 1
 271
-1
 Page’s constant H4 − H2 − 2−1
 2·2 = 3 + 4 − 4 = 3 . Thus E[Salg (1..2)] = 840 + 3 = 280 . Substituting
-1
 341
+1
 43
 into (13)–(14), the classical terms cancel identically in E[Iw=1 ] = 3 , while E[Iw=2 ] = 2 · 533
 840 − 280 = 840
@@ -1201,8 +1212,7 @@ PR(tmix ) = 8 −
 −
 + O(t−4
 mix ).
-2
-64 tmix
+64 t2mix
 128 t3mix
 
 (19)
@@ -1216,14 +1226,16 @@ mix :
 ln tmix
 729
 Iw=1 (tmix ) =
-+O
 ,
 Iw=2 (tmix ) =
++O
 + O(t−5
 (20)
 mix ),
-2048 t2mix
-t4mix
+2
+4
+2048 tmix
+tmix
 8388608 t4mix
 9
 det Mb2 (ψ0 ) =
@@ -1232,16 +1244,22 @@ mix ),
 8192 t2mix
 
 
+
+
 81
-33554432 t4mix
+16777216 e t4mix
+ln tmix
 Sdist (1..2) =
 ln
-+ O(t−4
++O
+.
 (21)
-mix ).
 16777216 t4mix
 81
-P
+t5mix
+8
+
+P
 Proof. Since Q3 is connected, ⟨v|L(Q3 )|v⟩ = (i,j)∈E(Q3 ) (vi − vj )2 = 0 implies v is constant (Lean 4:
 q3_laplacian_unique_zero_mode), so 0 is a simple eigenvalue and nondegenerate Rayleigh–Schrödinger
 theory applies. Expanding the unnormalized ground state |ψ̃(ε)⟩ = |u⟩+ε|ϕ1 ⟩+ε2 |ϕ2 ⟩+O(ε3 ) with |ϕ1 ⟩ =
@@ -1266,8 +1284,9 @@ P 2
 P f4
 405
 4
-with 32f = (−27, −6, −9, 6, −6, 15, 6, 21) ( fi = 0,
 fi = 1620
+with 32f = (−27, −6, −9, 6, −6, 15, P
+6, 21) ( fi = 0,
 =
 ),
 expanding
@@ -1278,41 +1297,65 @@ expanding
 i ψ̃i
 1024
 256
-8
-
-P
 405 3
 405 3
-2
 4
+2
 through O(ε3 ) yields PR = 8 − 4( fi2 )ε2 − 128
++
+O(ε
+)
+(Lean
+4:
 ε + O(ε4 ) = 8 − 405
-64 ε − 128 ε + O(ε ) (Lean 4:
+ε
+−
+ε
+64
+128
 v1_perturbation_pr_coeff; full second-order term verified symbolically in src/exact_verify.py).
-2
-2
-4
 Expanding the marginal
-P probabilities p(b1 , b2 , b3 ) = ψ̃b /∥ψ̃∥2 through O(ε ) into the Shannon expansion
+probabilities p(b1 , b2 , b3 ) = ψ̃b2 /∥ψ̃∥22 through O(ε4 ) into the Shannon expansion
+P
 1
-H(p) = ln K − K k (1 + dk ) ln(1 + dk ) produces (20). For R = (1..2), each 2 × 2 matrix Mb2
+H(p) = ln K − K k (1 + dk ) ln(1 + dk ) produces (20). For R = (1..2), each 2 × 2 block Mb2 satisfies
 9
-has det Mb2 = 8192
-ε2 + O(ε3 ) and Tr(Mb2 Mb†2 ) = 12 + O(ε), so its minor Schmidt weight is w− =
+det Mb2 = 8192
+ε2 + O(ε3 ) and p(b2 ) = Tr(Mb2 Mb†2 ) = 12 + O(ε). Hence the normalized sector density
 81
-(det Mb2 )2 /p(b2 ) = 33554432
-ε4 + O(ε5 ); summing −w− ln w− over b2 ∈ {0, 1} gives (21).
+matrix ρb12 = Mb2 Mb†2 /p(b2 ) has minor eigenvalue w̃− = (det Mb2 )2 /p(b2 )2 = 16777216
+ε4 + O(ε5 ) and
+2
+major eigenvalue w̃+ = 1 − w̃− . Expanding −w̃+ ln w̃+ − w̃− ln w̃− = w̃− ln(e/w̃− ) + O(w̃−
+) and
+(b2 )
+summing p(b2 ) S(ρb1 ) over b2 ∈ {0, 1} yields (21).
+(b )
+
 At tmix = 100 (g = 1), Theorem 3.2 predicts PR = 7.99936402 (exact ED: 7.99936406), E0 =
-1.870957 (ED: 1.870949), Iw=1 = 4.3945 × 10−7 (ED: 4.3942 × 10−7 ), Sdist (1..2) = 3.23 × 10−11 ,
-and Iw=2 = 8.6904 × 10−13 (ED: 8.6908 × 10−13 ), accounting for Version 1’s canonical-basis point
-(PR = 7.9994, Isum = 4.4 × 10−7 ) down to exact rational coefficients (Figure 1).
+1.870957 (ED: 1.870949), Iw=1 = 4.3945 × 10−7 (ED: 4.3942 × 10−7 ), Sdist (1..2) = 1.5286 × 10−12
+(ED: 1.5284 × 10−12 ), and Iw=2 = 8.6904 × 10−13 (ED: 8.6908 × 10−13 ), accounting for Version 1’s
+canonical-basis point (PR = 7.9994, Isum = 4.4 × 10−7 ) down to exact rational coefficients (Figure 1).
 
 (a) Ground-state energy & PR scaling on Q3
 
 100
-10−2
 
 10−1
+10−2
+10−3
+
+(∞) − E0(t) (exact ED)
+207 t −1 (Thm. 3.2)
+512
+
+E0
+
+10−4
+
+(b) Exact CMI & distillable asymptotics vs. Haar
+
+10−2
 
 Entropy / CMI (nats)
 
@@ -1320,20 +1363,9 @@ Deviation from uniform limit
 
 100
 
-10−2
-10−3
-
-(∞) − E0(t) (exact ED)
-207 t −1 (Thm. 3.2)
-512
 8 − PR(t) (exact ED)
 405 t −2 (Thm. 3.2)
 64
-E0
-
-10−4
-
-(b) Exact CMI & distillable asymptotics vs. Haar
 
 101
 
@@ -1357,7 +1389,7 @@ Iw = 1 t
 2048 t
 Sdist(1. . 2) (exact ED)
 81
-225t 4
+224e t 4
 224t 4 ln( 81 )
 
 101
@@ -1413,7 +1445,9 @@ V
 1 = 2L + 1 independent constraints. Hence the gauge-invariant subspace
 v
 v
-Hphys = {|ψ⟩ : Gv |ψ⟩ = |ψ⟩ ∀v} has exact dimension
+9
+
+Hphys = {|ψ⟩ : Gv |ψ⟩ = |ψ⟩ ∀v} has exact dimension
 dim Hphys = N E−(V −1) = N (3L+1)−(2L+1) = N L ,
 
 (22)
@@ -1426,9 +1460,7 @@ Xbp = Xp† , Xr0 = X0 , XrL = XL−1
 ), while every interior shared rung acts as a two-plaquette operator
 †
 Xrp = Xp−1 Xp (1 ≤ p ≤ L − 1).
-9
-
-Now let R = [a..b] ⊆ {0, . . . , L − 1} be a contiguous block of plaquettes. The three canonical CHR
+Now let R = [a..b] ⊆ {0, . . . , L − 1} be a contiguous block of plaquettes. The three canonical CHR
 center prescriptions [3] define explicit gauge-invariant ∗-subalgebras of B(Hphys ):
 O
 (T )
@@ -1443,12 +1475,16 @@ p∈[a..b]
 MR := Alg {Bp , Xtp }p∈[a..b] ∪ {Xra if a > 0, Xrb+1 if b < L − 1}
 (T )
 = C[Xa−1 ]δa>0 ⊗ MR ⊗ C[Xb+1 ]δb<L−1 (electric center),
-(M )
-(T )
-MR := C[Za−1 ]δa>0 ⊗ MR ⊗ C[Zb+1 ]δb<L−1 (magnetic center).
 
 (24)
+
+(M )
+(T )
+MR := C[Za−1 ]δa>0 ⊗ MR ⊗ C[Zb+1 ]δb<L−1
+
 (25)
+
+(magnetic center).
 
 Equation (24) follows directly from the link algebra: combining Xta = Xa with the boundary rung
 (E)
@@ -1528,7 +1564,9 @@ S(ρ, MABC ) = S(ABC).
 Introduce the Stinespring isometric dilations VL : HA∂ → HA∂ ⊗ HEL (VL |x⟩X = |x⟩X ⊗ |x⟩EL ) and
 VR : HC∂ → HC∂ ⊗ HER (VR |y⟩X = |y⟩X ⊗ |y⟩ER ), and set ρ̃ := (VL ⊗ 1B ⊗ VR ) ρ (VL† ⊗ 1B ⊗ VR† ) on
 HA ⊗ HEL ⊗ HB ⊗ HER ⊗ HC . Tracing out C∂ from VR |y⟩⟨y ′ |VR† yields δy,y′ |y⟩⟨y|ER (exact X-pinching
-onto ER ), and symmetrically tracing out A∂ yields exact X-pinching onto EL . Since VL is an isometry
+10
+
+onto ER ), and symmetrically tracing out A∂ yields exact X-pinching onto EL . Since VL is an isometry
 acting strictly on AEL , VR is an isometry acting strictly on ER C, and VL ⊗ 1B ⊗ VR is a global isometry,
 unitary invariance of von Neumann entropy gives
 (E)
@@ -1553,12 +1591,12 @@ e =
 Applying standard tensor-product quantum strong subadditivity to the tripartition (A,
 (A, EL BER , C) of ρ̃ immediately gives
 I (E) (A : C | B)ρ = I(A : C | EL BER )ρ̃ ≥ 0.
-The magnetic-center case • = M follows identically by X ↔ Z Fourier duality.
-10
 
 (27)
 
-4.2
+The magnetic-center case • = M follows identically by X ↔ Z Fourier duality.
+
+4.2
 
 Exact Gauge-Theoretic Negative Algebraic CMI Counterexample
 
@@ -1566,23 +1604,34 @@ A natural question is whether the commuting-square condition E1 ◦ E2 = EM1 ∩
 algebraic SSA. Theorem 4.2 proves that the answer is no—even on the exact strong-coupling vacuum of
 the smallest 2-plaquette ZN lattice gauge ladder!
 Theorem 4.2 (Gauge-Theoretic Negative Algebraic CMI on the 2-Plaquette ZN Electric Vacuum).
+Consider the 2-plaquette open ZN lattice gauge ladder (L = 2, plaquettes {0, 1}, N ≥ 2, Hphys ∼
+=
 N
-Consider the 2-plaquette open ZN lattice gauge ladder (L = 2, N ≥ 2, Hphys ∼
-= CN
-1 ⊗ C2 ) and its two
-legitimate gauge-invariant ∗-subalgebras
-M1 := Alg(B1 , Xt1 ) = MN (1) ⊗ 12 ,
+CN
+⊗
+C
+)
+and
+its
+two
+legitimate
+gauge-invariant
+∗-subalgebras
+0
+1
+M1 := Alg(B0 , Xt0 ) = MN (0) ⊗ 11 ,
 
-M2 := Alg(B1 , Xr1 ) = CNOTN M1 CNOT†N ,
+M2 := Alg(B0 , Xr1 ) = CNOT†N M1 CNOTN ,
 
 (28)
 
-where CNOTN |j, k⟩Z = |j, (j + k) mod N ⟩Z maps X1 7→ X1 X2 (the shared rung electric operator Xr1
-up to orientation) while fixing B1 = Z1 . Then:
-(a) M1 ∩ M2 = C[B1 ] (dim N ) and M1 ∨ M2 = MN (1) ⊗ C[X2 ] (dim N 3 ).
+where CNOTN |j, k⟩Z = |j, (j + k) mod N ⟩Z satisfies CNOT†N (X0 ⊗ 11 )CNOTN = X0 X1† = Xr†1 while
+fixing B0 = Z0 (hence Alg(B0 , Xr1 ) = Alg(B0 , Xr†1 ) = CNOT†N M1 CNOTN identically for every
+N ≥ 2). Then:
+(a) M1 ∩ M2 = C[B0 ] (dim N ) and M1 ∨ M2 = MN (0) ⊗ C[X1 ] (dim N 3 ).
 (b) The canonical trace-preserving conditional expectations commute: EM1 ◦ EM2 = EM2 ◦ EM1 =
 EM1 ∩M2 .
-(c) Nevertheless, on the exact strong-coupling (g → ∞) electric vacuum |ψE ⟩ = |+N ⟩1 ⊗ |+N ⟩2 =
+(c) Nevertheless, on the exact strong-coupling (g → ∞) electric vacuum |ψE ⟩ = |+N ⟩0 ⊗ |+N ⟩1 =
 PN −1
 N −1 j,k=0 |j, k⟩Z , the algebraic entropies are
 S(|ψE ⟩, M1 ) = 0,
@@ -1599,21 +1648,25 @@ Ialg (M1 , M2 ; |ψE ⟩) = 0 + 0 − ln N − 0 = − ln N < 0,
 (30)
 
 and exact Rényi-2 purity ratio P (M1 ∩ M2 )P (M1 ∨ M2 ) = N1 < 1 = P (M1 )P (M2 ).
-Proof. (a) In the generalized Pauli basis {Z1a X1b ⊗ Z2c X2d }, M1 = span{Z1a X1b ⊗ 12 } and M2 =
-span{Z1a X1b ⊗X2b }. A linear combination lies in both iff b = 0, giving M1 ∩M2 = span{Z1a ⊗12 } = C[B1 ].
-Their generated algebra contains Z1 , X1 , and X1† (X1 X2 ) = X2 , giving M1 ∨ M2 = MN (1) ⊗ C[X2 ].
+Proof. (a) In the generalized Pauli basis {Z0a X0b ⊗ Z1c X1d }, M1 = span{Z0a X0b ⊗ 11 } and M2 =
+span{Z0a X0b ⊗ X1−b }. A linear combination lies in both iff b = 0, giving M1 ∩ M2 = span{Z0a ⊗ 11 } =
+C[B0 ]. Their generated algebra contains Z0 , X0 , and X0† (X0 X1† ) = X1† , giving M1 ∨ M2 = MN (0) ⊗
+C[X1 ].
 (b) Because the generalized Pauli basis is Hilbert–Schmidt orthogonal, EM1 retains monomials with
-c = d = 0 and EM2 retains monomials with c = 0, d = b; their composition in either order retains exactly
-b = c = d = 0, which is EC[B1 ] .
+c = d = 0 and EM2 retains monomials with c = 0, d ≡ −b (mod N ); their composition in either order
+retains exactly b = c = d = 0, which is EC[B0 ] .
 (c) For every j ∈ ZN , the shift k 7→ (j + k) mod N is a bijection on ZN (Lean 4: zn_cnot_
-bijection_all_N), so CNOTN |+N , +N ⟩ = |+N , +N ⟩. Since |ψE ⟩ is a product state, S(|ψE ⟩, M1 ) =
-S(|+N ⟩⟨+N |) = 0, and by CNOTN -invariance S(|ψE ⟩, M2 ) = S(CNOT†N |ψE ⟩, M1 ) = 0. On M1 ∩
-M2 = C[Z1 ], the probabilities of Z1 = ω j are 1/N , giving S(|ψE ⟩, C[Z1 ]) = ln N . On M1 ∨ M2 =
-MN (1) ⊗ C[X2 ], |+N ⟩2 is a sharp eigenstate of X2 with eigenvalue +1 while site 1 is pure, giving S(|ψE ⟩, M1 ∨ M2 ) = 0 (Lean 4: zn_negative_cmi_electric_vacuum; verified symbolically for
-N = 2, 3, 4 in src/exact_verify.py).
-Remark 4.3 (Algebraic Obstruction to SSA: Center Emergence). Theorem 4.2 identifies the exact
+bijection_all_N), so CNOTN |+N , +N ⟩ = |+N , +N ⟩ and CNOT†N |+N , +N ⟩ = |+N , +N ⟩. Since
+|ψE ⟩ is a product state, S(|ψE ⟩, M1 ) = S(|+N ⟩⟨+N |) = 0, and by CNOTN -invariance S(|ψE ⟩, M2 ) =
+S(CNOTN |ψE ⟩, M1 ) = 0. On M1 ∩ M2 = C[Z0 ], the probabilities of Z0 = ω j are 1/N , giving
+S(|ψE ⟩, C[Z0 ]) = ln N . On M1 ∨M2 = MN (0)⊗C[X1 ], |+N ⟩1 is a sharp eigenstate of X1 with eigenvalue
++1 while site 0 is pure, giving S(|ψE ⟩, M1 ∨ M2 ) = 0 (Lean 4: zn_negative_cmi_electric_vacuum;
+verified symbolically for N = 2, 3, 4 in src/exact_verify.py).
+11
+
+Remark 4.3 (Algebraic Obstruction to SSA: Center Emergence). Theorem 4.2 identifies the exact
 algebraic obstruction: although EM1 and EM2 commute, M1 and M2 are not generated by mutually
-commuting algebras over their intersection; equivalently, a nontrivial center Z(M1 ∩ M2 ) = C[B1 ]
+commuting algebras over their intersection; equivalently, a nontrivial center Z(M1 ∩ M2 ) = C[B0 ]
 emerges in the intersection even though Z(M1 ) = Z(M2 ) = C1. This explains rigorously why Version 1’s
 informal heuristic (“SSA is empirical”) holds for arbitrary subalgebra nets, while Theorem 4.1 restores
 unconditional SSA for any consistent single-center CHR net.
@@ -1626,10 +1679,7 @@ Collapse
 Theorem 4.4 (Universal Center-Choice Sandwich, Sharp 2 ln N Ceiling, and Center-Induced Markov
 Collapse). On the open L-plaquette ZN lattice gauge ladder (L ≥ 3, N ≥ 2) with tripartition A = [0..a−1],
 B = [a..b], C = [b + 1..L − 1] (1 ≤ a ≤ b ≤ L − 2):
-
-11
-
-(a) Exact shift identity and universal sandwich: For every state ρ on Hphys ,
+(a) Exact shift identity and universal sandwich: For every state ρ on Hphys ,
 
 
 I (T ) (A : C | B) − I (E) (A : C | B) = I(XL : C | B) + S(XR | XL B) − S(XR | AB) ,
@@ -1644,31 +1694,28 @@ and consequently (with the identical bound for the dual magnetic center M ),
 
 In particular, every tensor-product Markov state (I (T ) = 0) is automatically Markovian in both
 electric and magnetic centers (I (E) = I (M ) = 0).
-(b) Strict center-induced Markov collapse (converse fails): On the magnetic cat state |GHZZ ⟩ =
+(b) Sharp GHZ center-choice dichotomy (Markov collapse iff min(|A|, |C|) = 1): On the magnetic cat
 PN −1
-N −1/2 k=0 |k, . . . , k⟩Z ,
-I (T ) (A : C | B) = I (M ) (A : C | B) = ln N > 0,
-
-I (E) (A : C | B) = 0.
-
+state |GHZZ ⟩ = N −1/2 k=0 |k, . . . , k⟩Z , we have I (T ) (A : C | B) = I (M ) (A : C | B) = ln N > 0
+for all L ≥ 3 and 1 ≤ a ≤ b ≤ L − 2, whereas the electric-center CMI obeys the exact dichotomy
+(
+0
+if min(|A|, |C|) = 1,
+(E)
+I (A : C | B) |GHZ ⟩ =
+(33)
+Z
+ln N if |A| ≥ 2 and |C| ≥ 2.
+PN −1
 Dually, on P
-the electric cat / global-flux-constrained state |GHZX ⟩ = N −1/2
-−(L−1)/2
-P
-N
-mp ≡0 |m0 , . . . , mL−1 ⟩Z ,
-
-PN −1
-k=0
-
-|k, . . . , k⟩X =
-
+the electric cat / global-flux-constrained state |GHZX ⟩ = N −1/2 k=0 |k, . . . , k⟩X =
+N −(L−1)/2 P mp ≡0 |m0 , . . . , mL−1 ⟩Z , we have I (T ) = I (E) = ln N universally, while I (M ) = 0
 p
 
-I (T ) (A : C | B) = I (E) (A : C | B) = ln N > 0,
-
-I (M ) (A : C | B) = 0.
-
+if min(|A|, |C|) = 1 and I (M ) = ln N if |A|, |C| ≥ 2. In particular, for any single-plaquette endpoint
+(min(|A|, |C|) = 1, including every tripartition at L ∈ {3, 4}), the converse of (a) fails strictly: a
+non-Markovian gauge state (I (T ) = ln N > 0) collapses to exact algebraic Markovianity (I (E) = 0
+or I (M ) = 0).
 (c) Exact saturation of the 2 ln N ceiling (for L ≥ 5, |A|, |C| ≥ 2): Taking L = 5, A = {0, 1}, B = {2},
 C = {3, 4} (A∂ = {1}, C∂ = {3}):
 +
@@ -1697,39 +1744,63 @@ I (T ) − I (E) = S(XL BXR ) − S(B) − S(ABXR ) − S(AB) − S(XL BC) − S
 
 
 = (S(XL B) − S(B)) − (S(XL BC) − S(BC))
+|
 {z
 }
-|
 I(XL :C|B)
 
-
 
 + (S(XL BXR ) − S(XL B)) − (S(ABXR ) − S(AB))
 |
 {z
 }
+
+
 S(XR |XL B)−S(XR |AB)
 
 (Lean 4: zn_center_cmi_shift_identity). By standard quantum SSA, I(XL : C | B) ≥ 0. Since XL
 is obtained from A by the local CPTP channel DX,a−1 ◦ TrAin , data processing of quantum conditional
-entropy yields S(XR | XL B) ≥ S(XR | AB). Thus I (T ) − I (E) ≥ 0. Moreover, because XL and XR
+12
+
+entropy yields S(XR | XL B) ≥ S(XR | AB). Thus I (T ) − I (E) ≥ 0. Moreover, because XL and XR
 are classical ZN registers (N outcomes), their conditional entropies given any quantum system lie
 in [0, ln N ]: 0 ≤ S(XL | BC) ≤ S(XL | B) ≤ ln N and 0 ≤ S(XR | AB) ≤ S(XR | XL B) ≤ ln N .
 Hence each bracket lies in [0, ln N ], yielding (32) (Lean 4: zn_center_cmi_monotonicity_and_ceiling,
 zn_markov_center_invariance).
-(b)–(c) On |GHZZ ⟩, tracing any proper nonempty subset gives a classical rank-N mixture with entropy
-ln N , so S (T ) (AB) = S (T ) (BC) = S (T ) (B) = ln N, S (T ) (ABC) = 0, hence I (T ) = ln N ; Z-pinching
-leaves |GHZZ ⟩ unchanged on proper subsets, giving I (M ) = ln N . Under X-pinching on a − 1 and
-b + 1, Xa−1 and Xb+1 are independently uniform on ZN in the reduced state on A∂ BC∂ (tracing
-out Ain Cin or even when |A| = |C| = 1, since Xa−1 Xb+1 fixes the phase of |GHZZ ⟩ on B without
-constraining (xL , xR ) marginally), giving S(XL BXR ) = 2 ln N while S(ABXR ) = S(XL BC) = ln N ,
-so I (E) = ln N + ln N − 2 ln N − 0 = 0. The witnesses in (c) follow by identical direct computation (Lean 4: zn_ghz_center_collapse, zn_ceiling_2lnN_saturation; verified symbolically in
-src/exact_verify.py Suite 3).
+(b) On |GHZZ ⟩, tracing any proper nonempty subset yields a classical rank-N Z-diagonal mixture of
+entropy ln N , so S (T ) (AB) = S (T ) (BC) = S (T ) (B) = ln N and S (T ) (ABC) = 0, giving I (T ) = ln N ;
+since Z-pinching leaves every Z-diagonal reduced state unchanged, I (M ) = ln N . For the electric center
+E, we evaluate S(ABXR ), S(XL BC), and S(XL BXR ) directly across all four endpoint-size cases:
+• Computation of S(ABXR ): If |C| = 1 (Cin = ∅), X-pinching C∂ = CPyields each xR ∈ ZN
+with probability 1/N , leaving AB in a pure coherent phase state N −1/2 k ω −kxR |k, . . . , k⟩Z , so
+S(ABX
+̸ ∅), tracing out Cin decoheres ABC∂ into the classical mixture
+P R ) = ln N . If |C| ≥ 2 (Cin =
+N −1 k |k, . . . , k⟩⟨k, . . . , k|Z ; X-pinching C∂ then produces a uniform xR independent of k, giving
+S(ABXR ) = 2 ln N .
+• Computation of S(XL BC): Symmetrically, S(XL BC) = ln N if |A| = 1 and 2 ln N if |A| ≥ 2.
+• Computation of S(XL BXR ): If |A| = |C| = 1 (Ain = Cin = ∅), X-pinching A∂ and C∂ on the
+pure state |GHZ
+⟩ yields uniform (xL , xR ) ∈ Z2N (probability 1/N 2 each) leaving B in the pure
+P Z−k(x
+−1/2
+L +xR )
+state N
+|k, . . . , k⟩Z , so S(XL BXR ) = 2 ln P
+N . Whenever max(|A|, |C|) ≥ 2 (so
+kω
+Ain Cin ̸= ∅), tracing out Ain Cin decoheres A∂ BC∂ to N −1 k |k, k, k⟩⟨k, k, k|Z ; subsequent Xpinching on A∂ and C∂ yields (xL , xR ) uniform and independent of k ∈ ZN , giving S(XL BXR ) =
+3 ln N .
+Combining these exact values across all four cases gives: for (|A| = 1, |C| = 1), ln N + ln N − 2 ln N = 0;
+for (|A| = 1, |C| ≥ 2), 2 ln N +ln N −3 ln N = 0; for (|A| ≥ 2, |C| = 1), ln N +2 ln N −3 ln N = 0; and for
+(|A| ≥ 2, |C| ≥ 2), 2 ln N + 2 ln N − 3 ln N = ln N , establishing (33) (Lean 4: zn_ghz_center_collapse;
+verified symbolically on L = 4 and both L = 5 regimes in src/exact_verify.py Suite 3). The dual
+claim for |GHZX ⟩ follows by X ↔ Z Fourier duality.
+(c) The two L = 5 saturation witnesses follow by identical direct computation (Lean 4:
+zn_ceiling_2lnN_saturation; verified symbolically in src/exact_verify.py Suite 3).
 Proposition 4.5 (Petz Recovery Separation Between Trivial and Electric Centers). For L = 3
 (A = {0}, B = {1}, C = {2}) and |GHZZ ⟩ = √12 (|000⟩ + |111⟩), the standard trivial-center Petz
-12
-
-(T )
+(T )
 
 1/2
 
@@ -1783,14 +1854,21 @@ g 2 X 1 − Xe
 HKS (g) =
 − 2
 Bp ,
-(33)
+(34)
 2
 2
 g p=0
 e∈E
-Q
-where each electric link excitation costs g 2 /2 and each plaquette Bp = e∈∂p Ze carries magnetic
+
+13
+
+where each electric link excitation costs g 2 /2 and each plaquette Bp =
 coupling −1/g 2 .
+
+Q
+
+e∈∂p Ze carries magnetic
+
 Theorem 5.1 (Exact Kramers–Wannier Duality and Uniform Perimeter Spectral Gap). Restricted
 (L)
 to the physical Gauss-invariant subspace Hphys ∼
@@ -1824,7 +1902,7 @@ L−1
 σ .
 g 2 p=0 p
 
-(34)
+(35)
 
 For every L ≥ 2, every single-plaquette excitation flips exactly 4 links (boundary plaquettes: 3 outer
 links +1 shared rung; interior plaquettes: 2 horizontal links +2 shared rungs), giving an L-independent
@@ -1833,9 +1911,9 @@ uniform strong-coupling gap and weak-coupling gap:
 
 ∆KS (g) = 2g 2 + O(g −2 )
 
-(g → ∞),
-
 (L)
+
+(g → ∞),
 
 ∆KS (g) =
 
@@ -1845,15 +1923,14 @@ g2
 
 (g → 0).
 
-(35)
+(36)
 
 Proof. In the plaquette eigenbasis (Bp = σpz ), each horizontal link and each end rung (r0 , rL ) touches
 a single plaquette (3 links on p = 0 and p = L − 1, 2 links on each interior plaquette 1 ≤ p ≤ L − 2),
 x
 while each interior rung rp+1 borders plaquettes p and p + 1, so Xrp+1 = σpx σp+1
 . Substituting
-7
-into (33) gives (34) (verified directly from the 2 = 128-dimensional full link space at L = 2 in
+into (34) gives (35) (verified directly from the 27 = 128-dimensional full link space at L = 2 in
 src/exact_verify.py Suite 4). At g → ∞, the unique ground state is |+⟩⊗L (energy 0), and
 flipping any single σpx excites 3 + 1 = 4 links (boundary) or 2 + 2 = 4 links (interior) (Lean 4:
 zn_ks_uniform_plaquette_perimeter), costing 4 · (g 2 /2) = 2g 2 . At g → 0, the ground state is |0⟩⊗L
@@ -1865,9 +1942,8 @@ Figure 2(a) displays the exact ground-state algebraic CMI of HKS (g) across g �
 the entire coupling sweep; near the crossover g = 1.0 (∆KS = 2.2999), I (T ) = 1.718 × 10−5 whereas
 I (E) = 2.080 × 10−7 and I (M ) = 1.441 × 10−7 —over 80× suppression by either gauge center. Figure 2(b)
 summarizes the exact discrete witnesses of Theorems 4.2 and 4.4.
-13
 
-(a) ℤ2 Kogut--Susskind ladder: center suppression
+(a) ℤ2 Kogut--Susskind ladder: center suppression
 
 10−3
 
@@ -1893,6 +1969,16 @@ Magnetic center I (M)(A : C|B)
 
 0.6
 
+0.8
+
+1.0
+
+1.2
+
+1.4
+
+1.6
+
 3
 
 I (T)/ln 2
@@ -1908,15 +1994,10 @@ Ialg( 1,
 0
 
 −1
-
-0.8
-
-1.0
-1.2
-1.4
-1.6
 1.8
+
 2.0
+
 Gauge coupling g (L = 4, A = {0}, B = {1, 2}, C = {3})
 
 |GHZZ⟩
@@ -1937,12 +2018,14 @@ witnesses (in units of ln 2) from Theorems 4.2 and 4.4.
 Universal Fibonacci–Cassini Laws on the Truncated SU (2)2 Fusion Ladder ΓL
 
 To contrast Version 1’s unconstrained 3-bit basis with a genuinely constrained, non-rectangular gaugefusion Hilbert space of arbitrary length L ≥ 2, consider the truncated SU (2)2 spin-fusion chain
-(equivalently, the Fibonacci/Rydberg-constrained plaquette ladder): each cell p ∈ {0, . . . , L − 1} carries
+14
+
+(equivalently, the Fibonacci/Rydberg-constrained plaquette ladder): each cell p ∈ {0, . . . , L − 1} carries
 a local spin label cp ∈ {0, 1} subject to the local non-Abelian fusion constraint cp cp+1 = 0 (0 ≤ p ≤ L−2,
 forbidding adjacent j = 1 excitations). The physical configuration space
 
 FL := (c0 , . . . , cL−1 ) ∈ {0, 1}L : cp cp+1 = 0 ∀ 0 ≤ p ≤ L − 2
-(36)
+(37)
 has exact dimension DL = |FL | = FL+2 (F0 = 0, F1 = 1, Fn+2 = Fn+1 + Fn ). Strikingly, at L = 4 we
 have D4 = F6 = 8—matching the exact Hilbert-space dimension of Version 1! Its canonical Hamming-1
 graph is the Fibonacci cube ΓL [11], which is connected with zero tie-breaking ambiguity; its combinatorial
@@ -1957,7 +2040,7 @@ state |uL ⟩ (embedded in the ambient tensor space (C2 )⊗L , trivial center):
 violating rectangularity by the exact strictly positive deficit
 dR (k) dC (k) − DL = Fk+2 FL−k+2 − FL+2 = Fk FL−k > 0.
 
-(37)
+(38)
 
 (b) Universal rank-2 Fibonacci–Cassini cut purity law: For every L ≥ 2 and 1 ≤ k ≤ L − 1, the reduced
 state ρ[0..k−1] (|uL ⟩) has exact rank 2 with exact Schmidt determinant and Rényi-2 purity
@@ -1965,12 +2048,23 @@ state ρ[0..k−1] (|uL ⟩) has exact rank 2 with exact Schmidt determinant and
 < 1,
 2
 FL+2
-(38)
-satisfying exact reflection symmetry P2√(L, k) = P2 (L, L − k). In the √
-thermodynamic bulk limit
-(k, L − k → ∞), w+ w− → 5ϕ1 2 = 3−10 5 and P2 (L, k) → P∞ := 2+5 5 ≈ 0.847214 < 1 (root
-of 25P 2 − 20P − 1 = 0), establishing a strictly positive area-law bulk entanglement entropy
-S∞ ≈ 0.2877 nats > 0 even in the tmix → ∞ uniform limit.
+(39)
+satisfying exact reflection symmetry P√2 (L, k) = P2 (L, L − k). In the
+thermodynamic
+bulk
+limit
+√
+(k, L − k → ∞), w+ w− → 5ϕ1 2 = 3−10 5 and P2 (L, k) → P∞ := 2+5 5 ≈ 0.847214 < 1 (root of
+q
+√ 
+1
+2
+∞
+∞
+25P − 20P − 1 = 0), with bulk Schmidt weights w± = 2 1 ± 1 − 2(3−5 5) (w−
+≈ 0.083339),
+establishing a strictly positive area-law bulk entanglement entropy S∞ ≈ 0.2868 nats > 0 even in
+the tmix → ∞ uniform limit.
 w+ (L, k) w− (L, k) =
 
 Fk+1 Fk FL−k+1 FL−k
@@ -1982,37 +2076,24 @@ P2 (L, k) = 1 −
 
 (c) Exact 4 × 4 interior-buffer Gram matrix and rank transition: For the tripartition A = {0},
 B = [1..w], C = {w + 1} (L = w + 2, buffer width w ≥ 2), the reduced state ρB (|uL ⟩) is isospectral
-
-14
-
-to the exact 4 × 4 compressed Gram matrix
+to the exact 4 × 4 compressed Gram matrix
 
-Fw+2
-1 
-Fw+1
-GB (w) =
-Fw+4 Fw+1
-Fw
-
-Fw+1
-Fw+1
-Fw
-Fw
-
-Fw+1
-Fw
-Fw+1
-Fw
-
 
+Fw+2 Fw+1 Fw+1 Fw
+1 
 Fw
 Fw 
+Fw+1 Fw+1
 ,
-Fw 
+GB (w) =
+(40)
 Fw
-
-(39)
-
+Fw+1 Fw 
+Fw+4 Fw+1
+Fw
+Fw
+Fw
+Fw
 satisfying for all w ≥ 2:
 Tr GB (w) = 1,
 λanti (w) =
@@ -2033,13 +2114,13 @@ Fw+2
 2
 Fw+4
 2
-Fw Fw−1
 Fw−2
+Fw Fw−1
 ,
 4
 Fw+4
 
-(40)
+(41)
 
 where λanti (w) corresponds to the exact antisymmetric eigenvector (0, 1, −1, 0)T . Consequently,
 rank(ρB ) undergoes an exact progression (2, 3, 4, 4, . . . ) for w = 1, 2, 3, 4, . . . (at w = 1: P2 (B; 1) =
@@ -2051,7 +2132,9 @@ Proof. (a) Grouping FL by the boundary bit ck−1 ∈ {0, 1} gives Fk+1 left pre
 0 (compatible with all FL−k+2 right suffixes) and Fk left prefixes ending in 1 (compatible only
 with the FL−k+1 right suffixes starting in 0). Using the generalized Fibonacci addition identity
 Fm+n+1 = Fm+1 Fn+1 + Fm Fn (Lean 4: fib_add_identity) with m = k, n = L − k + 1 gives
-FL+2 = Fk+1 FL−k+2 + Fk FL−k+1 , whence Fk+2 FL−k+2 − FL+2 = Fk (FL−k+2 − FL−k+1 ) = Fk FL−k > 0
+15
+
+FL+2 = Fk+1 FL−k+2 + Fk FL−k+1 , whence Fk+2 FL−k+2 − FL+2 = Fk (FL−k+2 − FL−k+1 ) = Fk FL−k > 0
 (Lean 4: fib_nonrectangular_deficit_exact, fib_nonrectangular_deficit_pos).
 (b) In the bipartite incidence matrix M of |uL ⟩, all Fk+1 rows ending in 0 are identical and all Fk rows
 ending in 1 are identical, so M M † /FL+2 is isospectral to the 2 × 2 compressed matrix
@@ -2090,7 +2173,7 @@ FL+2
 2
 w+
 + w−
-= 1 − 2w+ w− , proving (38). Using Fn ∼ ϕn / 5, w+ w− → ϕϕ2L+4/25
+= 1 − 2w+ w− , proving (39). Using Fn ∼ ϕn / 5, w+ w− → ϕϕ2L+4/25
 = 5ϕ1 2 = 3−10 5 , giving
 /5
 √
@@ -2101,7 +2184,7 @@ P∞ = 1 − 3−5 5 = 2+5 5 (minimal polynomial verified in Lean 4: fib_benchma
 (c) For B = [1..w] (w ≥ 2), the exterior AC has 4 configurations (c0 , cw+1 ) ∈ {0, 1}2 , so
 ρB = M M † /Fw+4 is isospectral to GB (w) = M † M/Fw+4 . Entry ((u, v), (u′ , v ′ )) counts valid length-w
 strings compatible with both (u, v) and (u′ , v ′ ), i.e., with (max(u, u′ ), max(v, v ′ )): free at both ends
-gives Fw+2 , constrained at one end gives Fw+1 , constrained at both ends (w ≥ 2) gives Fw , yielding (39). Then Tr GB (w) = (Fw+2 + 2Fw+1 + Fw )/Fw+4 = 1 (Lean 4: fib_interval_trace_exact),
+gives Fw+2 , constrained at one end gives Fw+1 , constrained at both ends (w ≥ 2) gives Fw , yielding (40). Then Tr GB (w) = (Fw+2 + 2Fw+1 + Fw )/Fw+4 = 1 (Lean 4: fib_interval_trace_exact),
 Frobenius norm squared gives P2 (B; w) (Lean 4: fib_interval_purity_exact), and direct
 −Fw
 T
@@ -2128,38 +2211,81 @@ Fw−1
 since Fw+1 − 2Fw−1 = (Fw + Fw−1 ) − 2Fw−1 = Fw − Fw−1 = Fw−2 (Lean 4: fib_interval_det_exact,
 fib_interval_rank_transition). Because F0 = 0, det GB (2) = 0 (rank 3), whereas for every w ≥ 3
 all factors are positive (full rank 4). Finally, since |uL ⟩ is pure, S(AB) = S(C), S(BC) = S(A),
-15
-
-S(B) = S(AC), and S(ABC) = 0, so I(A : C | B) = S(A)√+ S(C) − S(AC) = D(ρAC ∥ ρA ⊗ ρC ) where
+S(B) = S(AC), and S(ABC) = 0, so I(A : C | B) = S(A)√+ S(C) − S(AC) = D(ρAC ∥ ρA ⊗ ρC ) where
 ρAC = GB (w). By Binet’s formula Fn = (ϕn − (−ϕ)−n )/ 5, the ratios Fw+2 /Fw+4 = ϕ−2 + O(ϕ−2w ),
+−2w
 ∞
 −2w
-Fw+1 /Fw+4 = 
-ϕ−3 +O(ϕ−2w ), and Fw /Fw+4 = ϕ−4 +O(ϕ−2w ) show that GB (w) = G∞
+Fw+1 /Fw+4 =ϕ−3 +O(ϕ
+), and Fw /Fw+4 = ϕ−4 +O(ϕ−2w ) show that GB (w) = G∞
 )
 1 ⊗G1 +O(ϕ
-ϕ−1 ϕ−2
-ϕ−2 ϕ−2
+
 
 where G∞
 1 =
+
+ϕ−1 ϕ−2
+ϕ−2 ϕ−2
 
 −1
 ∞
 (Tr G∞
 + ϕ−2 = 1, matching ρ∞
 1 = ϕ
-A = ρC ). Since relative entropy
+A = ρC ), giving ∥ρAC − ρA ⊗ ρC ∥1 =
 
-D(ρAC ∥ ρA ⊗ ρC ) is strictly quadratic in the O(ϕ−2w ) deviation ρAC − ρA ⊗ ρC around the full-rank
+O(ϕ−2w ) and hence I(A : C | B) = O(ϕ−4w ) by quadratic expansion of relative entropy around the
 ∞
+full-rank limit G∞
+1 ⊗ G1 . For the matching lower bound, observe that the (0, 0) diagonal entry of
+ρA = TrC GB (w) (and of ρC ) is (Fw+2 + Fw+1 )/Fw+4 = Fw+3 /Fw+4 , so by Cassini’s identity (Lean 4:
+fib_cassini_identity; verified in src/exact_verify.py Suite 5), the top-left entry of ρAC − ρA ⊗ ρC
+equals
+
+2
+2
+Fw+2 Fw+4 − Fw+3
+Fw+2
+Fw+3
+(−1)w+3
+−
+=
+=
+.
+2
+2
+Fw+4
+Fw+4
+Fw+4
+Fw+4
+−2
+Hence ∥ρAC − ρA ⊗ ρC ∥1 ≥ Fw+4
+= Ω(ϕ−2w ), and Pinsker’s inequality D(ρAC ∥ ρA ⊗ ρC ) ≥ 12 ∥ρAC −
+1 −4
+2
 −4w
-limit G∞
-) with alternating
-1 ⊗G1 , the uniform-state CMI decays exponentially as I(A : C | B) = Θ(ϕ
-Cassini parity, as confirmed across w = 1..9 in Figure 3(b).
+) establishes the tight two-sided scaling I(A : C | B) = Θ(ϕ−4w ) (with
+ρA ⊗ ρC ∥1 ≥ 2 Fw+4 = Ω(ϕ
+−4w
+positive leading ϕ
+coefficient and alternating O(ϕ−6w ) Cassini subleading parity), as confirmed
+across w = 1..9 in Figure 3(b).
 
-(a) Universal Fibonacci cut purity at |uL⟩
+6
+
+Formal Verification, Exact Reproducibility, and Scope
+
+6.1
+
+Standalone Lean 4.36.0 Formalization and Zero-Float Exact Python
+Suite
+
+All algebraic, combinatorial, and perturbation-theoretic foundations of this paper are formally
+machine-checked in standalone zero-Mathlib Lean 4.36.0 (lean/AlgebraicGaugeCMI.lean and
+16
+
+(a) Universal Fibonacci cut purity at |uL⟩
 
 (b) Exponential non-Markovian decay on ΓL
 Uniform-state CMI I(A : C|B) (nats)
@@ -2233,18 +2359,6 @@ state |uL ⟩ (Theorem 5.2). √
 (a) Exact single-cut Rényi-2 purity P2 (L, k) converging to the golden-ratio
 bulk plateau P∞ = (2 + 5)/5 < 1. (b) Exponential non-Markovian decay of uniform-state CMI
 I(A : C | B) = Θ(ϕ−4w ) with buffer width w = |B|.
-
-6
-
-Formal Verification, Exact Reproducibility, and Scope
-
-6.1
-
-Standalone Lean 4.36.0 Formalization and Zero-Float Exact Python
-Suite
-
-All algebraic, combinatorial, and perturbation-theoretic foundations of this paper are formally
-machine-checked in standalone zero-Mathlib Lean 4.36.0 (lean/AlgebraicGaugeCMI.lean and
 lean/AuditAxioms.lean) under strict -DwarningAsError=true compilation, with 45 audited
 headline theorems, 0 sorry, 0 warnings, 0 native_decide, and axiom footprints strictly contained
 in [propext, Classical.choice, Quot.sound] (7 theorems depend on zero axioms). Complementing
@@ -2252,20 +2366,7 @@ the Lean kernel, src/exact_verify.py runs 6 exact symbolic SymPy/Fraction verifi
 (pytest -W error, 7/7 passing), guarded by src/ast_zero_float_audit.py enforcing zero float
 literals, zero float casts, and zero floating-point library imports across src/ and tests/. Table 3 maps
 every paper theorem to its Lean 4 declarations and Python verification suite.
-Reproducibility and repository: All Lean 4 sources, zero-float Python verification scripts, tests,
-figure-generation scripts, and the stamped PDF are archived under the MIT License at https:
-//github.com/lluiseriksson/algebraic-entropy-gauge-cmi-v2 (release tag v1.0.0, with green
-GitHub Actions CI). Complete local reproduction runs in under 20 seconds:
-cd lean
-lean -DwarningAsError=true -o AlgebraicGaugeCMI.olean AlgebraicGaugeCMI.lean
-LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean
-cd ..
-python3 src/ast_zero_float_audit.py && python3 src/exact_verify.py
-pytest -W error -v
-
-16
-
-Table 3: Cross-reference between Version 2 theorems, standalone Lean 4.36.0 declarations (45 audited
+Table 3: Cross-reference between Version 2 theorems, standalone Lean 4.36.0 declarations (45 audited
 theorems total), and zero-float exact SymPy suites.
 Paper Result
 
@@ -2316,8 +2417,6 @@ Thm. 4.4 & Prop. 4.5
 Thm. 5.1
 Thm. 5.2
 
-6.2
-
 Suite 1
 Suite 2
 
@@ -2329,6 +2428,22 @@ Suites 3 & 6
 
 Suite 4
 Suite 5
+
+Reproducibility and repository: All Lean 4 sources, zero-float Python verification scripts, tests,
+figure-generation scripts, and the stamped PDF are archived under the MIT License at https:
+//github.com/lluiseriksson/algebraic-entropy-gauge-cmi-v2 (release tag v1.0.1, with green
+GitHub Actions CI). Complete local reproduction runs in under 20 seconds:
+cd lean
+lean -DwarningAsError=true -o AlgebraicGaugeCMI.olean AlgebraicGaugeCMI.lean
+LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean
+cd ..
+
+17
+
+python3 src/ast_zero_float_audit.py && python3 src/exact_verify.py
+pytest -W error -v
+
+6.2
 
 Scope, Limitations, and Open Problems
 
@@ -2359,9 +2474,7 @@ for gauge fields. Physical Review D, 89(8):085012, 2014.
 of High Energy Physics, 2016(1):136, 2016.
 [5] Jennifer Lin and Ðorđe Radičević. Comments on defining entanglement entropy. Nuclear Physics
 B, 958:115118, 2020.
-17
-
-[6] Patrick Hayden, Richard Jozsa, Dénes Petz, and Andreas Winter. Structure of states which satisfy
+[6] Patrick Hayden, Richard Jozsa, Dénes Petz, and Andreas Winter. Structure of states which satisfy
 strong subadditivity of quantum entropy with equality. Communications in Mathematical Physics,
 246(2):359–374, 2004.
 [7] Omar Fawzi and Renato Renner. Quantum conditional mutual information and approximate
@@ -2375,10 +2488,12 @@ split-dependent CMI, and an audit-friendly recoverability contract. AIRR.SCIENCE
 and Distributed Systems, 4(1):3–12, 1993.
 [12] Lluis Eriksson. Conditional mutual information and Petz recovery in a Z2 lattice gauge ground
 state. AIRR.SCIENCE record ARR-2026-1T29MY5N4J9ZHVQ5, 2026.
-[13] Lluis Eriksson. CMI-based recoverability versus Wilson-loop diagnostics in Z2 lattice gauge
+18
+
+[13] Lluis Eriksson. CMI-based recoverability versus Wilson-loop diagnostics in Z2 lattice gauge
 theory (2+1d): Exact diagonalization benchmark on small open lattices. AIRR.SCIENCE record
 ARR-2026-6XR3EE53GH8E49RH, 2026.
 
-18
+19
 
 

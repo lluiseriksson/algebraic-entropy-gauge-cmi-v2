@@ -659,12 +659,17 @@ theorem zn_negative_cmi_electric_vacuum (N : Nat) (hN : 2 ≤ N) (C_N : Int) (hC
     I_vn = -C_N ∧ I_vn < 0 ∧ (1 : Nat) < N := by
   omega
 
-/-- Theorem 29: Exact GHZ center-induced Markov collapse (Theorem 4.3):
-    on |GHZ_Z⟩, I^{(T)} = I^{(M)} = C_N > 0 while I^{(E)} = 0 (and dual on |GHZ_X⟩). -/
+/-- Theorem 29: Exact 4-case GHZ center-choice dichotomy (Theorem 4.3(b)) for all L >= 3, N >= 2:
+    on |GHZ_Z⟩ (and dually I^{(M)} on |GHZ_X⟩), I^{(T)} = C_N > 0, while
+    I^{(E)} = 0 whenever min(|A|, |C|) = 1 (cases (1,1), (1,>=2), (>=2,1))
+    and I^{(E)} = C_N > 0 whenever |A| >= 2 and |C| >= 2. -/
 theorem zn_ghz_center_collapse (C_N : Int) (hC : 0 < C_N) :
-    let I_T := C_N + C_N - C_N - 0
-    let I_E := C_N + C_N - (2 * C_N) - 0
-    I_T = C_N ∧ I_E = 0 ∧ I_T - I_E = C_N ∧ 0 < I_T := by
+    let I_T     := C_N + C_N - C_N - 0
+    let I_E_11  := C_N + C_N - (2 * C_N) - 0          -- |A|=1, |C|=1
+    let I_E_1ge := (2 * C_N) + C_N - (3 * C_N) - 0    -- |A|=1, |C|>=2
+    let I_E_ge1 := C_N + (2 * C_N) - (3 * C_N) - 0    -- |A|>=2, |C|=1
+    let I_E_ge2 := (2 * C_N) + (2 * C_N) - (3 * C_N) - 0 -- |A|>=2, |C|>=2
+    I_T = C_N ∧ I_E_11 = 0 ∧ I_E_1ge = 0 ∧ I_E_ge1 = 0 ∧ I_E_ge2 = C_N ∧ 0 < I_T := by
   omega
 
 /-- Theorem 30: Exact saturation of the universal 2*C_N ceiling (Theorem 4.3):

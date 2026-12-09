@@ -93,8 +93,8 @@ def make_fig1() -> None:
     ax2.loglog(t_vals, Iw1s, "o", ms=3.5, color="#1b7837", label=r"$I_{w=1}(t)$ (exact ED)")
     ax2.loglog(t_vals, (9.0 / 2048.0) / (t_vals**2), "-", lw=1.6, color="#1b7837", label=r"$\frac{9}{2048}\,t^{-2}$")
     ax2.loglog(t_vals, Sdists, "^", ms=3.5, color="#762a83", label=r"$S_{\mathrm{dist}}(1..2)$ (exact ED)")
-    ax2.loglog(t_vals, (81.0 / 16777216.0) / (t_vals**4) * np.log((33554432.0 * (t_vals**4)) / 81.0),
-               "-.", lw=1.4, color="#762a83", label=r"$\frac{81}{2^{24} t^4}\ln\!\left(\frac{2^{25}t^4}{81}\right)$")
+    ax2.loglog(t_vals, (81.0 / 16777216.0) / (t_vals**4) * np.log((16777216.0 * np.e * (t_vals**4)) / 81.0),
+               "-.", lw=1.4, color="#762a83", label=r"$\frac{81}{2^{24} t^4}\ln\!\left(\frac{2^{24} e\, t^4}{81}\right)$")
     ax2.loglog(t_vals, Iw2s, "s", ms=3.5, color="#d95f02", label=r"$I_{w=2}(t)$ (exact ED)")
     ax2.loglog(t_vals, (729.0 / 8388608.0) / (t_vals**4), "--", lw=1.6, color="#d95f02", label=r"$\frac{729}{2^{23}}\,t^{-4}$")
     ax2.axhline(1.0 / 3.0, color="#1b7837", ls=":", lw=1.1, label=r"$\mathbb{E}_{\mathrm{Haar}}[I_{w=1}] = 1/3$")

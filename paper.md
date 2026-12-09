@@ -4,6 +4,6 @@
 - **Author:** Lluis Eriksson, Independent Researcher, Östersund, Sweden (`editor@airr.science`)
 - **Date:** 2026-12-09
 - **Canonical Manuscript PDF:** `paper.pdf` (18 pages A4, stamped)
-- **Formalization & Verification Repository:** `https://github.com/lluiseriksson/algebraic-entropy-gauge-cmi-v2` (tag `v1.0.0`, MIT License)
+- **Formalization & Verification Repository:** `https://github.com/lluiseriksson/algebraic-entropy-gauge-cmi-v2` (tag `v1.0.1`, MIT License)
 
 See `paper.pdf` for the complete self-contained manuscript and `VERIFICATION.md` for formal Lean 4.36.0 and zero-float SymPy verification details.
